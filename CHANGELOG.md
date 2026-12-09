@@ -10,6 +10,29 @@ Formato: Keep a Changelog · Versionado: SemVer
 > Criterio: **MAJOR** cuando cambia la estructura de la biblioteca o se elimina un componente ·
 > **MINOR** al agregar componentes o secciones · **PATCH** al corregir textos, props o previews.
 
+## [1.1.0] - 2026-12-09
+
+Sincronización con la auditoría de patrones del prototipo (`js/components/fichas/AUDITORIA_PATRONES.md`,
+2026-12-09): dos piezas nuevas y tres fichas al día. Todo lo que entra está ⏳ pendiente de OK R-0 en el
+prototipo, como lo marcan sus fichas.
+
+### Agregado
+
+- **Franjas de resultados** (`franjas-de-resultados`, Datos): `.fp-strips` · `.fp-strip` · `.fp-res-strip`,
+  de `css/components/franjas.css` (antes en `css/views/fiscal.css`). Dos variantes, anatomía y tres props.
+- **Título y leyenda de gráfica** (`titulo-y-leyenda-de-grafica`, Datos): `.ws-chart-tit` · `.ws-chart-leyenda`,
+  de `css/components/grafica.css` (antes en `css/views/home.css`). Dos variantes, anatomía y cuatro props.
+
+### Cambiado
+
+- **Tarjeta**: variantes «Indicador vgd-kpi» (rejilla `.vgd-kpis`, `h3` con ⓘ, `.v`, `.desglose`, `[data-rojo]`)
+  y «Tarjeta con cabecera» (`.cbi-kpi`, `__head`, `__body`, `__body--filas`, `.cbi-kpis`), que `card.css` recibió
+  de `home.css` y `clientes.css`; cinco props nuevas y la de `vgd-kpi` ampliada.
+- **Campo de texto**: variante «Campo de búsqueda (164px)» y prop `kt-input--busq` (ahora en `kit.css`).
+- **Diálogo de confirmación**: variante «Acuse de descarga · KTModal.descarga» con su código y la prop
+  `KTModal.descarga(...)`; `docs.css` entra a sus assets porque el acuse es la tarjeta `.kdoc-res`.
+- Datos pasa de 4 a 6 componentes; la biblioteca, de 25 a 27.
+
 ## [1.0.0] - 2026-10-14
 
 Primera versión de la biblioteca. **Se mantiene en 1.0.0 mientras se construye**: lo que cambia

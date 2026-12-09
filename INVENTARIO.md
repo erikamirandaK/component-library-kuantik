@@ -132,7 +132,7 @@ Leyenda de estado (de `fichas/INDEX.md`): ✅ aprobado · ⏳ pendiente de valid
 |---|---|---|---|---|---|---|
 | 1 | **Botón** | `.kt-btn` | `css/components/kit.css` | `--acento` `--ghost` `--gris` `--menta` `--mint` `--mod` `--rojo` `--tonal` · alto fijo 30px | `:hover` `:disabled` `:focus-visible` `[aria-busy="true"]` | `kit-filtros.md` ✅ |
 | 2 | **Centro de control** | `.floating-actions` / `.fab` · `KTPastilla.montar/html/fabsHTML` | `js/components/pastilla.js` · `css/shell.css` · `drawer.css` | — | `.fab:hover` (expande label) · `.is-drawer-active` · `.is-flow-active` · `[hidden]` | `centro-de-control.md` ✅ |
-| 3 | **Campo de texto** | `.kt-input` + `.kt-input-wrap` · `KTInput` | `kit.css` · `js/components/input-clear.js` | `.kt-input-wrap.has-value` (botón borrar) · `data-validate="rfc"` | `:focus` `.is-error` `+ .kt-help--error` `aria-invalid` `aria-describedby` | `kit-filtros.md` ✅ |
+| 3 | **Campo de texto** | `.kt-input` + `.kt-input-wrap` · `KTInput` | `kit.css` · `js/components/input-clear.js` | `.kt-input-wrap.has-value` (botón borrar) · `data-validate="rfc"` · `.kt-input--busq` (164px, en `kit.css` desde el 2026-12-09) | `:focus` `.is-error` `+ .kt-help--error` `aria-invalid` `aria-describedby` | `kit-filtros.md` ✅ |
 | 4 | **Select** | `.kt-select` | `kit.css` | — | `:focus` nativo | `kit-filtros.md` ✅ |
 | 5 | **Casilla de verificación** | `.krow-check` · `.kex-check` | `css/components/checkbox.css` | variante `thead-mod` (sobre header teñido) · 20×20 | `:checked` `:hover` `:focus-visible` `:disabled` | `checkbox.md` ✅ |
 | 6 | **Interruptor** | `.kswitch` · `KTSwitch.attach/html/set` | `switch.css` + `js/components/switch.js` | `.kswitch-fila` (con rótulo) · 48×24 | `aria-checked` `:focus-visible` `:disabled` | `switch.md` ✅ ⚠ |
@@ -140,7 +140,7 @@ Leyenda de estado (de `fichas/INDEX.md`): ✅ aprobado · ⏳ pendiente de valid
 | 8 | **Selector de fecha** | `.dp` · `KTDp.attach/setMode/setDate` | `js/components/datepicker.js` · `kit.css` | `data-mode="month\|year\|day\|rango"` | `.dp-cell.is-selected` `.is-rango` `:disabled` · evento `dp:change` | `datepicker.md` ✅ |
 | 9 | **Selector de periodo** | `.dp--periodo` / `.dpp__*` · `KTDpPeriodo` | `js/components/datepicker-periodo.js` · `kit.css` | modos Meses \| Días | `.is-ini` `.is-fin` `.is-mid` `.is-sel` `:disabled` | — (auditoría 2026-10-12) 🟡 |
 | 10 | **Barra de filtros** | `.kt-filtros` / `.kt-campo` / `.kt-label` | `kit.css` | `.kt-campo--detalle` (empuja a la derecha) · `.kt-label b` (obligatorio) | `.kt-campo[hidden]` | `kit-filtros.md` ✅ |
-| 11 | **Tarjeta** | `.kcard` | `css/components/card.css` | 3 familias de padding (a sangre · canónico · densa) | `:hover` `:focus-visible` (en las variantes-botón) | `card.md` ✅ ⚠ |
+| 11 | **Tarjeta** | `.kcard` | `css/components/card.css` | 3 familias de padding (a sangre · canónico · densa) · indicador `.vgd-kpi` completo (`.vgd-kpis[data-cols]`, `h3`, `.v`, `.desglose`, `.hz-info`) y tarjeta con cabecera `.cbi-kpi` (`__head`, `__body`, `__body--filas`, `.cbi-kpis`), en `card.css` desde el 2026-12-09 | `:hover` `:focus-visible` (en las variantes-botón) | `card.md` ✅ ⚠ |
 | 12 | **Chip de estado** | `.chip` (+ `.chip-er`) | `css/components/chip.css` | `--punto` `--verde` `--amarillo` `--rojo` `--azul` · `.chip-er--r` | no interactivo | `chip.md` ✅ |
 | 13 | **Barra de progreso** | `.k-progress` | `progress.css` | tinte por `--kp-fill` · alto 20px, máx 220px | — | `progress.md` ✅ |
 | 14 | **Tabla** | `.kt-tabla` / `.tabla-k` · `KTTabla.mount` | `js/components/tabla.js` + `tabla.css` + `card.css` | `thead: "col"\|"gris"\|"mod"` · `kt-densa` · `layout:"flex"` · `expandible` (nido `.tk-nest`, + `--campos`) | orden (`sort`) · paginación · `checkbox` · `tr.is-exp` · `td.kt-vacio` · `onCheck` | `tabla.md` ✅ · `tabla-desplegable.md` ✅ |
@@ -151,10 +151,12 @@ Leyenda de estado (de `fichas/INDEX.md`): ✅ aprobado · ⏳ pendiente de valid
 | 19 | **Toast** | `#toast` · `KT.toast` | `base.css` · `js/core/icons.js` | simple · `.is-rich` · `.is-success` | `.is-visible` · auto-cierre 2200ms | `toast.md` ✅ |
 | 20 | **Tooltip** | `.ktip` · `data-tip` | `css/shell.css` · `js/core/tooltip.js` | `data-tip-always` (siempre) vs solo-si-truncado | `.visible` `.ktip--below` · no se instala en táctil | `tooltip.md` ✅ |
 | 21 | **Modal** | `.kmodal` · `KTModal.open/close` | `js/components/modal.js` + `modal.css` | `width` · `desnudo` · `apilar` · `footRight` | `.open` · ESC · clic fuera · `fab.is-flow-active` | `modal.md` ✅ |
-| 22 | **Diálogo de confirmación** | `.kdialog` · `KTModal.dialog` | `modal.js` + `modal.css` | `tono: "rojo"` (`.kd-ico--warn`) · `icon` | `autoClose` 2200ms (desactivable) | `modal.md` ✅ |
+| 22 | **Diálogo de confirmación** | `.kdialog` · `KTModal.dialog` · `KTModal.descarga` (2026-12-09) | `modal.js` + `modal.css` (+ `docs.css` para el acuse `.kdoc-res`) | `tono: "rojo"` (`.kd-ico--warn`) · `icon` · preajuste `descarga({ archivo \| texto })` | `autoClose` 2200ms (desactivable) | `modal.md` ✅ |
 | 23 | **Panel lateral** | `.kdrawer` · `KTDrawer.open/close` | `js/components/drawer.js` + `drawer.css` | `width` (def. 750px) · `icon` · `foot` | `.open` · ESC · clic fuera · chevron en el CC · `body.drawer-abierto` | `drawer.md` ✅ |
 | 24 | **Capa apilada** | `KTCapa.abrir` (piel `.kmodal*`) | `js/components/capa.js` | `title` opcional · `z` 125/126 · `clase` | ESC en fase de captura · `onCerrar` | `capa.md` ⏳ |
 | 25 | **Stepper de panel** | `.kds` / `.kds-row` · `KTStepper.pasos` | `js/components/stepper.js` + `drawer.css` | `editar` (lápiz) · `oculto` · `clase` · `gap` · `correosHTML` | `.kds-num.is-done` · `[hidden]` colapsa el paso | `stepper-drawer.md` ✅ ⚠ |
+| 26 | **Franjas de resultados** | `.fp-strips` · `.fp-strip` · `.fp-res-strip` | `css/components/franjas.css` (2026-12-09; antes `css/views/fiscal.css`) | dos franjas en los extremos · una sola a la derecha | — | `franjas.md` ⏳ |
+| 27 | **Título y leyenda de gráfica** | `.ws-chart-tit` · `.ws-chart-leyenda` (+ `.dot`) | `css/components/grafica.css` (2026-12-09; antes `css/views/home.css`) | título con ⓘ (`.hz-info`) | leyenda cableada por `KT.util.bindLegend` | `grafica.md` ⏳ |
 
 ### 3.1 Dependencias entre componentes
 
@@ -191,7 +193,7 @@ Orden de categorías: de lo más elemental a lo más compuesto. Dentro de cada u
 |---|---|---|---|
 | 1 | **Acciones** | 2 | Botón · Centro de control |
 | 2 | **Formulario** | 9 | Campo de texto · Select · Casilla de verificación · Interruptor · Toggle segmentado · Selector de fecha · Selector de periodo · Barra de filtros · Stepper de panel |
-| 3 | **Datos** | 4 | Chip de estado · Barra de progreso · Tarjeta · Tabla |
+| 3 | **Datos** | 6 | Chip de estado · Barra de progreso · Tarjeta · Tabla · Franjas de resultados · Título y leyenda de gráfica (las dos últimas desde la 1.1.0) |
 | 4 | **Navegación** | 3 | Migas de pan · Pestañas de sub-filtro · Paginación |
 | 5 | **Retroalimentación** | 3 | Tooltip · Toast · Aviso |
 | 6 | **Superposiciones** | 4 | Diálogo de confirmación · Modal · Capa apilada · Panel lateral |
@@ -376,6 +378,8 @@ validar es el **texto**.
 | 4 | Capa apilada | La ficha explica *por qué existe*, no *cuándo elegirla* frente a Modal. |
 | 5 | Toggle segmentado | Descrito por su caso de origen (Mensual/Anual), no en general. |
 | 6 | Barra de progreso | La ficha documenta la técnica invertida, no el criterio de uso. |
+| 7 | Franjas de resultados | La ficha `franjas.md` nació el 2026-12-09 con la auditoría de patrones; su descripción de uso sale de `LINEAMIENTOS.md` § 11 y está ⏳ pendiente de OK. |
+| 8 | Título y leyenda de gráfica | Ídem (`grafica.md`, 2026-12-09): descripción derivada de `LINEAMIENTOS.md` § 7. |
 
 ---
 
@@ -387,5 +391,6 @@ validar es el **texto**.
 | Cierre de Fases 1-2 | limpio |
 | Pilotos de la Fase 4 | limpio |
 | Cierre de la 1.0.0 · 25 componentes | limpio |
+| 1.1.0 · sincronización con la auditoría de patrones (2026-12-09) | limpio salvo el trabajo sin commit de otras sesiones; la biblioteca solo leyó `dev` en `73c0dc0` |
 
 Todo lo producido vive en `component-library-kuantik/`, carpeta **hermana** del repositorio.

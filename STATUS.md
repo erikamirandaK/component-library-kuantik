@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-10-14 · **Versión:** v1.0.0 · **25 de 25 componentes**
+**Actualizado:** 2026-12-09 · **Versión:** v1.1.0 · **27 de 27 componentes**
 
 ## Avance
 
@@ -17,6 +17,26 @@
 
 La 1.0.0 se mantiene mientras se arma: lo que cambie durante el armado se refleja en su entrada
 del changelog, no abre versión nueva. El versionado por incrementos empieza en la 1.0.1.
+
+## 1.1.0 · 2026-12-09 · sincronización con la auditoría de patrones
+
+El prototipo pasó a componente cinco patrones repetidos en tres o más archivos
+(`js/components/fichas/AUDITORIA_PATRONES.md`, commits `211654b`…`73c0dc0` en `dev`). Aquí:
+
+| Qué | Dónde |
+|---|---|
+| **Nuevos:** Franjas de resultados · Título y leyenda de gráfica | `contenido/componentes/franjas-de-resultados.js` · `titulo-y-leyenda-de-grafica.js`, Datos |
+| **Al día:** Tarjeta (indicador `vgd-kpi` completo, tarjeta con cabecera `.cbi-kpi`) · Campo de texto (`.kt-input--busq`) · Diálogo de confirmación (`KTModal.descarga`) | sus archivos en `contenido/componentes/` |
+| Versión, orden y changelog | `manifiesto.js` (1.1.0 · 2026-12-09) · `CHANGELOG.md` · `INVENTARIO.md` § 3, 4.1, 6 y 7 |
+
+Todo lo que entra está **⏳ pendiente de OK R-0** en el prototipo (sus fichas lo marcan); cuando Erika lo
+apruebe, basta cambiar `estado` en cada archivo. Verificado en navegador: las 27 fichas montan sin errores de
+consola y las variantes nuevas renderizan con el CSS del repositorio.
+
+**Pendiente que dejó esta ronda:** las variantes «Acuse» y «Tono de advertencia» del Diálogo de
+confirmación siguen mostrando el markup `.kdialog` anterior al 2026-10-21; desde esa fecha
+`KTModal.dialog` emite la tarjeta `.kdoc-res` (la de la variante nueva «Acuse de descarga»). Se actualizan
+en una ronda propia.
 
 ## Gate abierto
 

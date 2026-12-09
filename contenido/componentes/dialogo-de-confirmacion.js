@@ -21,7 +21,7 @@ KUI.registrar({
     { tipo: "CSS", ruta: "css/components/modal.css" },
     { tipo: "Ficha", ruta: "js/components/fichas/modal.md" }
   ],
-  assets: { css: ["css/base.css", "css/components/kit.css", "css/components/modal.css"], js: [] },
+  assets: { css: ["css/base.css", "css/components/kit.css", "css/components/modal.css", "css/components/docs.css"], js: [] },
   modulo: "fiscal",
   anchoPreview: true,
 
@@ -83,6 +83,24 @@ KUI.registrar({
 '  texto: "El comprobante tiene un complemento de pago relacionado."\n' +
 '});' }
       ] },
+    { id: "descarga", nombre: "Acuse de descarga · KTModal.descarga", clase: "kui-surface--ancho",
+      html:
+'<!-- Lo emite KTModal.descarga() (2026-12-09): el mismo acuse que KTModal.dialog pinta desde\n' +
+'     el 2026-10-21, tarjeta `.kdoc-res` arriba a la derecha con la animación de proceso.\n' +
+'     En la plataforma el video vive en assets/animaciones/ del repositorio. -->\n' +
+'<div style="position:relative;height:96px">\n' +
+'  <div class="kdoc-res kdoc-res--exito" role="status" style="position:absolute;right:0;top:12px">\n' +
+'    <video class="kdoc-res__gif" src="../kuantik_prototipo/assets/animaciones/proceso-exitoso.mp4" muted autoplay loop playsinline aria-hidden="true"></video>\n' +
+'    <div class="kdoc-res__txt"><b>Descargando archivo..</b><p>El archivo CSV se ha descargado correctamente.</p></div>\n' +
+'    <button type="button" class="kdoc-res__x" aria-label="Cerrar"><i data-lucide="x"></i></button>\n' +
+'  </div>\n' +
+'</div>',
+      codigo: [
+        { titulo: "JS", txt:
+'KTModal.descarga("CSV");\n' +
+'// o con el texto completo:\n' +
+'KTModal.descarga({ texto: "El PDF se ha descargado." });' }
+      ] },
     { id: "apilado", nombre: "Apilado", clase: "kui-surface--ancho",
       html:
 '<!-- `apilar: true` lo abre SIN cerrar lo de abajo: un acuse lanzado desde un\n' +
@@ -132,6 +150,8 @@ KUI.registrar({
   },
 
   props: [
+    { nombre: "KTModal.descarga({ archivo | texto, titulo, autoClose })", tipo: "opción JS", def: "—",
+      desc: "Preajuste aditivo de <code>dialog</code> (2026-12-09): título «Descargando archivo..» y texto «El archivo ‹archivo› se ha descargado correctamente.», o el <code>texto</code> completo. Acepta también una cadena: <code>KTModal.descarga(\"CSV\")</code>." },
     { nombre: "titulo", tipo: "opción JS", def: "—",
       desc: "Texto del <code>&lt;h3&gt;</code>. Es el único campo obligatorio." },
     { nombre: "texto", tipo: "opción JS", def: '""',

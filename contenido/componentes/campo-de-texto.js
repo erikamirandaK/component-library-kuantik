@@ -76,6 +76,16 @@ KUI.registrar({
 '</div>'
     },
     {
+      id: "busqueda", nombre: "Campo de búsqueda (164px)",
+      clase: "kui-surface--izq",
+      html:
+'<!-- El buscador de RFC / UUID de la barra de filtros: 164px fijos (kit.css desde el 2026-12-09). -->\n' +
+'<div class="kt-campo">\n' +
+'  <label class="kt-label" for="d-busq">RFC</label>\n' +
+'  <input id="d-busq" type="text" class="kt-input kt-input--busq" placeholder="RFC de búsqueda" data-clear data-validate="rfc" />\n' +
+'</div>'
+    },
+    {
       id: "select", nombre: "Select del kit",
       clase: "kui-surface--izq",
       html:
@@ -120,6 +130,8 @@ KUI.registrar({
       desc: "Columna etiqueta + control. Respeta <code>[hidden]</code>, que en un <code>display:flex</code> no funcionaría solo." },
     { nombre: "kt-select", tipo: "clase", def: "—",
       desc: "Select con la misma piel; <code>min-width: 190px</code>." },
+    { nombre: "kt-input--busq", tipo: "clase", def: "—",
+      desc: "Campo de búsqueda de la barra de filtros (RFC, UUID, razón social): <code>width: 164px</code>. Lo escriben 32 archivos; subió de <code>home.css</code> a <code>kit.css</code> el 2026-12-09." },
     { nombre: "is-error", tipo: "clase", def: "—",
       desc: "Estado de error: fondo <code>--color-rojo-a10</code> y, al enfocar, borde y anillo rojos." },
     { nombre: "data-clear", tipo: "data", def: "—",

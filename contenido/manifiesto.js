@@ -12,8 +12,8 @@
 
 window.KUI_MANIFIESTO = {
 
-  VERSION: "1.0.0",
-  FECHA: "2026-10-14",          /* AAAA-MM-DD, igual que en CHANGELOG.md */
+  VERSION: "1.1.0",
+  FECHA: "2026-12-09",          /* AAAA-MM-DD, igual que en CHANGELOG.md */
 
   /* De lo más elemental a lo más compuesto. */
   categorias: [
@@ -47,6 +47,8 @@ window.KUI_MANIFIESTO = {
     "barra-de-progreso",
     "tarjeta",
     "tabla",
+    "franjas-de-resultados",
+    "titulo-y-leyenda-de-grafica",
     /* Navegación */
     "migas-de-pan",
     "pestanas-de-sub-filtro",
