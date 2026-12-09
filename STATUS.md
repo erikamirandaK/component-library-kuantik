@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-12-09 · **Versión:** v1.1.0 · **27 de 27 componentes**
+**Actualizado:** 2026-12-09 · **Versión:** v1.1.1 · **27 de 27 componentes**
 
 ## Avance
 
@@ -30,8 +30,8 @@ El prototipo pasó a componente cinco patrones repetidos en tres o más archivos
 | Versión, orden y changelog | `manifiesto.js` (1.1.0 · 2026-12-09) · `CHANGELOG.md` · `INVENTARIO.md` § 3, 4.1, 6 y 7 |
 
 **Rama:** desde el 2026-12-09 la librería se trabaja en `dev` (esta versión quedó ahí; `main` solo recibe lo que
-Erika aprueba). Todo lo que entra está **⏳ pendiente de OK R-0** en el prototipo (sus fichas lo marcan); cuando Erika lo
-apruebe, basta cambiar `estado` en cada archivo. Verificado en navegador: las 27 fichas montan sin errores de
+Erika aprueba). Erika dio el **OK R-0** a los cinco componentes el mismo 2026-12-09 (1.1.1): las dos piezas nuevas llevan
+`estado: "aprobado"` y las fichas del prototipo quedaron en ✅. Verificado en navegador: las 27 fichas montan sin errores de
 consola y las variantes nuevas renderizan con el CSS del repositorio.
 
 **Pendiente que dejó esta ronda:** las variantes «Acuse» y «Tono de advertencia» del Diálogo de

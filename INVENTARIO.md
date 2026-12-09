@@ -155,8 +155,8 @@ Leyenda de estado (de `fichas/INDEX.md`): ✅ aprobado · ⏳ pendiente de valid
 | 23 | **Panel lateral** | `.kdrawer` · `KTDrawer.open/close` | `js/components/drawer.js` + `drawer.css` | `width` (def. 750px) · `icon` · `foot` | `.open` · ESC · clic fuera · chevron en el CC · `body.drawer-abierto` | `drawer.md` ✅ |
 | 24 | **Capa apilada** | `KTCapa.abrir` (piel `.kmodal*`) | `js/components/capa.js` | `title` opcional · `z` 125/126 · `clase` | ESC en fase de captura · `onCerrar` | `capa.md` ⏳ |
 | 25 | **Stepper de panel** | `.kds` / `.kds-row` · `KTStepper.pasos` | `js/components/stepper.js` + `drawer.css` | `editar` (lápiz) · `oculto` · `clase` · `gap` · `correosHTML` | `.kds-num.is-done` · `[hidden]` colapsa el paso | `stepper-drawer.md` ✅ ⚠ |
-| 26 | **Franjas de resultados** | `.fp-strips` · `.fp-strip` · `.fp-res-strip` | `css/components/franjas.css` (2026-12-09; antes `css/views/fiscal.css`) | dos franjas en los extremos · una sola a la derecha | — | `franjas.md` ⏳ |
-| 27 | **Título y leyenda de gráfica** | `.ws-chart-tit` · `.ws-chart-leyenda` (+ `.dot`) | `css/components/grafica.css` (2026-12-09; antes `css/views/home.css`) | título con ⓘ (`.hz-info`) | leyenda cableada por `KT.util.bindLegend` | `grafica.md` ⏳ |
+| 26 | **Franjas de resultados** | `.fp-strips` · `.fp-strip` · `.fp-res-strip` | `css/components/franjas.css` (2026-12-09; antes `css/views/fiscal.css`) | dos franjas en los extremos · una sola a la derecha | — | `franjas.md` ✅ |
+| 27 | **Título y leyenda de gráfica** | `.ws-chart-tit` · `.ws-chart-leyenda` (+ `.dot`) | `css/components/grafica.css` (2026-12-09; antes `css/views/home.css`) | título con ⓘ (`.hz-info`) | leyenda cableada por `KT.util.bindLegend` | `grafica.md` ✅ |
 
 ### 3.1 Dependencias entre componentes
 
@@ -378,8 +378,8 @@ validar es el **texto**.
 | 4 | Capa apilada | La ficha explica *por qué existe*, no *cuándo elegirla* frente a Modal. |
 | 5 | Toggle segmentado | Descrito por su caso de origen (Mensual/Anual), no en general. |
 | 6 | Barra de progreso | La ficha documenta la técnica invertida, no el criterio de uso. |
-| 7 | Franjas de resultados | La ficha `franjas.md` nació el 2026-12-09 con la auditoría de patrones; su descripción de uso sale de `LINEAMIENTOS.md` § 11 y está ⏳ pendiente de OK. |
-| 8 | Título y leyenda de gráfica | Ídem (`grafica.md`, 2026-12-09): descripción derivada de `LINEAMIENTOS.md` § 7. |
+| 7 | ~~Franjas de resultados~~ | **Resuelta el 2026-12-09:** OK R-0 de Erika a la ficha `franjas.md`, que trae la descripción de uso (de `LINEAMIENTOS.md` § 11). |
+| 8 | ~~Título y leyenda de gráfica~~ | **Resuelta el 2026-12-09:** OK R-0 de Erika a la ficha `grafica.md` (descripción de `LINEAMIENTOS.md` § 7). |
 
 ---
 

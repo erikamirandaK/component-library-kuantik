@@ -10,11 +10,19 @@ Formato: Keep a Changelog · Versionado: SemVer
 > Criterio: **MAJOR** cuando cambia la estructura de la biblioteca o se elimina un componente ·
 > **MINOR** al agregar componentes o secciones · **PATCH** al corregir textos, props o previews.
 
+## [1.1.1] - 2026-12-09
+
+### Cambiado
+
+- **Franjas de resultados** y **Título y leyenda de gráfica** pasan a `aprobado`: Erika dio el OK R-0 a los cinco
+  componentes de la auditoría de patrones (también Tarjeta, Campo de texto y Diálogo de confirmación) el 2026-12-09.
+  `INVENTARIO.md` § 3 y § 6 al día.
+
 ## [1.1.0] - 2026-12-09
 
 Sincronización con la auditoría de patrones del prototipo (`js/components/fichas/AUDITORIA_PATRONES.md`,
-2026-12-09): dos piezas nuevas y tres fichas al día. Todo lo que entra está ⏳ pendiente de OK R-0 en el
-prototipo, como lo marcan sus fichas.
+2026-12-09): dos piezas nuevas y tres fichas al día. Al publicarse, todo estaba ⏳ pendiente de OK R-0 en el
+prototipo; el OK llegó el mismo día (1.1.1).
 
 ### Agregado
 

@@ -11,7 +11,7 @@ KUI.registrar({
   nombre: "Franjas de resultados",
   categoria: "datos",
   alias: ["strip", "franja", "seleccionados", "resultados encontrados", "conteo", "fp-strip"],
-  estado: "pendiente de OK R-0",
+  estado: "aprobado",
 
   descripcion:
     "«Seleccionados: n» y «Resultados encontrados: n» entre los filtros y la tabla que cuenta. " +

@@ -12,7 +12,7 @@ KUI.registrar({
   nombre: "Título y leyenda de gráfica",
   categoria: "datos",
   alias: ["grafica", "chart", "leyenda", "legend", "dot", "ws-chart"],
-  estado: "pendiente de OK R-0",
+  estado: "aprobado",
 
   descripcion:
     "Lo que rodea a un `canvas` de `KT.util.mkChart`: título centrado y leyenda de puntos de color " +

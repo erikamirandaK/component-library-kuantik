@@ -12,7 +12,7 @@
 
 window.KUI_MANIFIESTO = {
 
-  VERSION: "1.1.0",
+  VERSION: "1.1.1",
   FECHA: "2026-12-09",          /* AAAA-MM-DD, igual que en CHANGELOG.md */
 
   /* De lo más elemental a lo más compuesto. */
