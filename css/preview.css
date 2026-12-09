@@ -1,0 +1,92 @@
+/* ============================================================================
+   SUPERFICIE DE PREVIEW — se inyecta DENTRO de cada shadow root
+   ----------------------------------------------------------------------------
+   Qué resuelve: `css/base.css` del producto aplica la tipografía base en
+   `body`, y dentro de un shadow root no hay `body`. Sin esto, el componente
+   heredaría la tipografía de la PÁGINA DE DOCUMENTACIÓN en vez de la suya.
+
+   Por eso aquí se repite la regla `body` de base.css — con los mismos tokens,
+   no con valores propios — y se neutraliza el resto de propiedades heredables
+   que podrían filtrarse desde la documentación.
+
+   Lo que NO se hace aquí: tocar la piel de ningún componente. Si algo se ve
+   distinto que en el producto, es un defecto de esta hoja, no un "ajuste".
+   ============================================================================ */
+
+:host {
+  display: block;
+  /* El shadow root hereda del host: se corta aquí toda propiedad heredable
+     que la documentación pudiera imponer. */
+  font: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  text-indent: 0;
+  white-space: normal;
+  font-variant: normal;
+  direction: ltr;
+  cursor: auto;
+}
+
+/* = la regla `body` de css/base.css, con sus mismos tokens */
+.kui-surface {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--color-texto);
+  font-weight: var(--font-regular);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 100%;
+}
+
+/* Variantes de encuadre que pide la maqueta del preview, nunca el componente */
+.kui-surface--izq { align-items: flex-start; }
+.kui-surface--fila { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; }
+.kui-surface--ancho { width: 100%; align-items: stretch; }
+
+/* Miniatura del listado: sin interacción, sin foco alcanzable */
+:host([data-inerte]) .kui-surface { pointer-events: none; user-select: none; }
+
+/* `scroll-margin` para que una tabla ancha no empuje el panel */
+.kui-surface > * { max-width: 100%; }
+
+/* ============================================================================
+   MARCO — para los componentes que se posicionan contra el SHELL
+   ----------------------------------------------------------------------------
+   `KTModal`, `KTCapa` y `KTDrawer` no viven en el flujo: el backdrop del modal
+   es `position: fixed; inset: 0` y el drawer es `position: absolute` anclado a
+   `.panel`. Dentro de un preview eso se escaparía a la ventana entera.
+
+   El `transform` de abajo es el truco: un ancestro transformado se vuelve el
+   bloque contenedor de sus descendientes `fixed`, así que la capa se queda
+   dentro del marco. El `position: relative` hace lo propio con el drawer, que
+   en el producto se ancla a `.panel`.
+
+   Esto NO toca la piel de ningún componente: solo acota dónde se posiciona.
+   ============================================================================ */
+.kui-marco {
+  position: relative;
+  transform: translate(0);
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-canvas);
+}
+/* El panel blanco de la plataforma, para que el drawer tenga a qué anclarse */
+.kui-marco__panel {
+  position: absolute;
+  inset: var(--space-3);
+  background: var(--color-blanco);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.kui-marco__contenido {
+  padding: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-gris-suave);
+}

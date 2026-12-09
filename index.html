@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kuantik · Componentes</title>
+
+<!-- Modo claro únicamente: el navegador no debe teñir controles nativos. -->
+<meta name="color-scheme" content="light" />
+
+<!-- Marca · assets/ de esta carpeta.
+     El favicon usa el ISOTIPO porque es la pieza cuadrada (1093×1080) y la que
+     lleva el degradado de marca; el logotipo es un lockup horizontal de 262×61
+     que a 32px quedaría ilegible. El imagotipo completo —isotipo + logotipo—
+     vive en el nav, compuesto con los dos archivos. -->
+<link rel="icon" type="image/svg+xml" href="assets/Isotipo_Kuantik.svg" />
+<link rel="apple-touch-icon" href="assets/Isotipo_Kuantik.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- Poppins: la página. Roboto: los componentes (es la del producto).
+     Roboto Mono: código y anotaciones de anatomía. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<!-- ============================================================
+     TOKENS REALES DEL PROYECTO — no se copian, se enlazan.
+     Ruta relativa: component-library-kuantik/ → ../kuantik_prototipo/
+     Se carga a nivel de DOCUMENTO para que:
+       · la documentación use exclusivamente estos tokens, y
+       · las custom properties hereden hacia dentro de cada shadow root.
+     `tokens.css` solo declara variables (`:root`, `body[data-module]`),
+     así que no impone ningún estilo visible a esta página.
+     ============================================================ -->
+<link rel="stylesheet" href="../kuantik_prototipo/css/tokens.css" />
+
+<link rel="stylesheet" href="css/doc.css" />
+</head>
+
+<!-- data-module alimenta las variables --accent del módulo (tokens.css).
+     `js/modulos.js` lo usa al arranque para leer el acento de cada módulo. -->
+<body data-module="home">
+
+<a class="kui-saltar" href="#kui-main">Saltar al contenido</a>
+
+<header class="kui-header">
+  <div class="kui-header__in">
+    <a class="kui-marca" href="#/componentes" aria-label="Kuantik · Componentes, ir al inicio">
+      <img class="kui-marca__iso" src="assets/Isotipo_Kuantik.svg" alt="" width="26" height="26" />
+      <img class="kui-marca__logo" src="assets/Logotipo_Kuantik.svg" alt="Kuantik" width="96" height="23" />
+      <span class="kui-marca__sep" aria-hidden="true"></span>
+      <span class="kui-marca__txt">Componentes</span>
+    </a>
+    <nav class="kui-nav" aria-label="Secciones de la biblioteca">
+      <a class="kui-pill" href="#/componentes" data-nav="componentes">Componentes</a>
+      <a class="kui-pill" href="#/fundamentos" data-nav="fundamentos">Fundamentos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="kui-main" class="kui-main" tabindex="-1"></main>
+
+<footer class="kui-footer">
+  <p class="kui-footer__in" id="kui-footer"></p>
+</footer>
+
+<!-- Íconos del producto (misma versión fijada que plataforma.html) -->
+<script src="https://unpkg.com/lucide@1.31.0/dist/umd/lucide.min.js"></script>
+
+<!-- Núcleo de la biblioteca -->
+<script src="js/modulos.js"></script>
+<script src="js/registro.js"></script>
+<script src="js/preview.js"></script>
+<script src="js/anatomia.js"></script>
+
+<!-- Contenido: una sola fuente de verdad por componente -->
+<script src="contenido/manifiesto.js"></script>
+<script src="contenido/fundamentos.js"></script>
+<script src="contenido/componentes/boton.js"></script>
+<script src="contenido/componentes/centro-de-control.js"></script>
+<script src="contenido/componentes/campo-de-texto.js"></script>
+<script src="contenido/componentes/select.js"></script>
+<script src="contenido/componentes/casilla-de-verificacion.js"></script>
+<script src="contenido/componentes/interruptor.js"></script>
+<script src="contenido/componentes/toggle-segmentado.js"></script>
+<script src="contenido/componentes/selector-de-fecha.js"></script>
+<script src="contenido/componentes/selector-de-periodo.js"></script>
+<script src="contenido/componentes/barra-de-filtros.js"></script>
+<script src="contenido/componentes/stepper-de-panel.js"></script>
+<script src="contenido/componentes/chip-de-estado.js"></script>
+<script src="contenido/componentes/barra-de-progreso.js"></script>
+<script src="contenido/componentes/tarjeta.js"></script>
+<script src="contenido/componentes/tabla.js"></script>
+<script src="contenido/componentes/migas-de-pan.js"></script>
+<script src="contenido/componentes/pestanas-de-sub-filtro.js"></script>
+<script src="contenido/componentes/paginacion.js"></script>
+<script src="contenido/componentes/tooltip.js"></script>
+<script src="contenido/componentes/toast.js"></script>
+<script src="contenido/componentes/aviso.js"></script>
+<script src="contenido/componentes/dialogo-de-confirmacion.js"></script>
+<script src="contenido/componentes/modal.js"></script>
+<script src="contenido/componentes/capa-apilada.js"></script>
+<script src="contenido/componentes/panel-lateral.js"></script>
+
+<!-- Vistas y arranque -->
+<script src="js/vista-listado.js"></script>
+<script src="js/vista-detalle.js"></script>
+<script src="js/vista-fundamentos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
