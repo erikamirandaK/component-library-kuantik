@@ -12,7 +12,7 @@
 
 window.KUI_MANIFIESTO = {
 
-  VERSION: "1.1.1",
+  VERSION: "1.2.0",
   FECHA: "2026-12-09",          /* AAAA-MM-DD, igual que en CHANGELOG.md */
 
   /* De lo más elemental a lo más compuesto. */
@@ -35,12 +35,17 @@ window.KUI_MANIFIESTO = {
     /* Formulario */
     "campo-de-texto",
     "select",
+    "desplegable-con-buscador",
     "casilla-de-verificacion",
     "interruptor",
     "toggle-segmentado",
     "selector-de-fecha",
     "selector-de-periodo",
+    "selector-de-dia-del-mes",
     "barra-de-filtros",
+    "zona-de-arrastre",
+    "pegar-listado",
+    "selector-de-items",
     "stepper-de-panel",
     /* Datos */
     "chip-de-estado",
@@ -49,6 +54,7 @@ window.KUI_MANIFIESTO = {
     "tabla",
     "franjas-de-resultados",
     "titulo-y-leyenda-de-grafica",
+    "calendario-de-sustituciones",
     /* Navegación */
     "migas-de-pan",
     "pestanas-de-sub-filtro",
@@ -57,6 +63,8 @@ window.KUI_MANIFIESTO = {
     "tooltip",
     "toast",
     "aviso",
+    "puntos-de-carga",
+    "estado-de-proceso",
     /* Superposiciones */
     "dialogo-de-confirmacion",
     "modal",

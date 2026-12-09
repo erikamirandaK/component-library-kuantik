@@ -14,7 +14,8 @@ KUI.registrar({
 
   descripcion:
     "Paginador de listado. La página actual **no es un botón: es un input editable** " +
-    "donde se escribe un número y Enter salta. Se oculta solo cuando hay una sola página.",
+    "donde se escribe un número y Enter salta. Se oculta solo cuando hay una sola página. " +
+    "Es la **única paginación de la plataforma**: tablas, gestor documental, expedientes, drawer de UUID y modales de REPSE.",
 
   fuentes: [
     { tipo: "CSS", ruta: "css/shell.css" },
@@ -60,7 +61,25 @@ KUI.registrar({
       init: function (s) {
         var el = s.querySelector("#kui-pag-4");
         if (el && window.KTExtra) KTExtra.paginacion(el, { pagina: 1, total: 1, onCambio: function () {} });
-      } }
+      } },
+    { id: "col", nombre: "Color del contexto", clase: "kui-surface--ancho",
+      html:
+'<!-- Fuera de KTTabla, quien pinta el contenedor fija --col (así lo hacen los\n' +
+'     modales de REPSE y los expedientes). Sin --col cae al primario. -->\n' +
+'<div class="pagination" id="kui-pag-5" style="--col: var(--color-menta)"></div>',
+      init: function (s) {
+        var el = s.querySelector("#kui-pag-5");
+        if (el && window.KTExtra) KTExtra.paginacion(el, { pagina: 2, total: 4, onCambio: function () {} });
+      },
+      codigo: [
+        { titulo: "HTML", txt: '<div class="pagination" id="paginador" style="--col: var(--color-menta)"></div>' },
+        { titulo: "JS", txt:
+'KTExtra.paginacion(document.getElementById("paginador"), {\n' +
+'  pagina: 2,\n' +
+'  total: 4,\n' +
+'  onCambio: function (n) { irAPagina(n); }\n' +
+'});' }
+      ] }
   ],
 
   anatomia: {
@@ -94,7 +113,7 @@ KUI.registrar({
     { nombre: "pagination", tipo: "clase", def: "—",
       desc: "La añade el propio componente al contenedor que recibe." },
     { nombre: "page-input", tipo: "clase", def: "—",
-      desc: "Página actual: input editable relleno con <code>--col</code>, que estampa <code>KTTabla</code>. Fuera de una tabla cae al primario (INVENTARIO O-14)." },
+      desc: "Página actual: input editable relleno con <code>--col</code>, que estampa <code>KTTabla</code>. Fuera de una tabla lo fija quien pinta el contenedor (expedientes, REPSE) o cae al primario (INVENTARIO O-14)." },
     { nombre: "page-btn", tipo: "clase", def: "—",
       desc: "Salto directo a una página concreta. 32px de alto, radio completo." },
     { nombre: "page-prev · page-next", tipo: "clase", def: "—",
@@ -102,6 +121,8 @@ KUI.registrar({
     { nombre: "data-ir", tipo: "data", def: "—",
       desc: "Página destino de cada control. El componente delega el clic leyéndolo." },
     { nombre: "aria-label", tipo: "aria", def: "—",
-      desc: "«Página anterior», «Página siguiente» y «Página actual» en el input." }
+      desc: "«Página anterior», «Página siguiente» y «Página actual» en el input." },
+    { nombre: "role · aria-label (contenedor)", tipo: "aria", def: '"navigation" · "Paginación"',
+      desc: "Los pone <code>KTExtra.paginacion</code> en el contenedor desde el 2026-11-09: equivale a un <code>&lt;nav&gt;</code> sin cambiar la etiqueta del consumidor. Si ya traía <code>aria-label</code>, lo respeta." }
   ]
 });

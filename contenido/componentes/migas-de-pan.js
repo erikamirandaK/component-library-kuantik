@@ -58,7 +58,28 @@ KUI.registrar({
 '  { id: "ope", label: "Operaciones", ruta: "proveedores/trazabilidad-relaciones-operaciones" },\n' +
 '  { id: "sal", label: "Saldos",      ruta: "proveedores/trazabilidad-relaciones-saldos" }\n' +
 '], "ope");' }
-      ] }
+      ] },
+    { id: "pin", nombre: "Con pin de favoritos", clase: "kui-surface--ancho",
+      html:
+'<!-- En la plataforma KT.util.crumbs cuelga a cada miga el pin de KTFav.pinHTML\n' +
+'     (atributos data-fav-* abreviados aquí). Está a opacity 0: pasa el cursor\n' +
+'     sobre una miga, o llega con el teclado, para verlo. -->\n' +
+'<div class="breadcrumbs">\n' +
+'  <span class="crumb-wrap"><a class="crumb" href="#">Resumen</a><span class="pin-btn" role="button" tabindex="0" data-fav-route="proveedores/trazabilidad-relaciones" data-fav-icon="star" data-fav-origen="crumb" aria-pressed="false" aria-label="Agregar a favoritos" data-tip="Agregar a favoritos" data-tip-always><i data-lucide="pin"></i></span></span>\n' +
+'  <span class="crumb-sep">/</span>\n' +
+'  <span class="crumb-wrap is-active"><span class="crumb is-active" aria-current="page">Operaciones</span><span class="pin-btn" role="button" tabindex="0" data-fav-route="proveedores/trazabilidad-relaciones-operaciones" data-fav-icon="star" data-fav-origen="crumb" aria-pressed="false" aria-label="Agregar a favoritos" data-tip="Agregar a favoritos" data-tip-always><i data-lucide="pin"></i></span></span>\n' +
+'  <span class="crumb-sep">/</span>\n' +
+'  <span class="crumb-wrap"><a class="crumb" href="#">Saldos</a><span class="pin-btn" role="button" tabindex="0" data-fav-route="proveedores/trazabilidad-relaciones-saldos" data-fav-icon="star" data-fav-origen="crumb" aria-pressed="false" aria-label="Agregar a favoritos" data-tip="Agregar a favoritos" data-tip-always><i data-lucide="pin"></i></span></span>\n' +
+'</div>' },
+    { id: "boton", nombre: "En un modal (button.crumb)", clase: "kui-surface--ancho",
+      html:
+'<!-- Conmutador interno de un modal (Panel de seguridad, SAT / STPS de REPSE):\n' +
+'     no cambia de RUTA, así que va con <button> y sin el helper ni el pin. -->\n' +
+'<nav class="breadcrumbs" aria-label="Certificaciones">\n' +
+'  <button type="button" class="crumb is-active" aria-current="page">ISO/IEC 27001</button>\n' +
+'  <span class="crumb-sep">/</span>\n' +
+'  <button type="button" class="crumb">LFPDPPP</button>\n' +
+'</nav>' }
   ],
 
   anatomia: {
@@ -77,7 +98,7 @@ KUI.registrar({
       { sel: ".crumb:not(.is-active)", tipo: "punto", lado: "izq", ancla: "inicio", etiqueta: ".crumb",
         desc: "Inactiva es <a href>; en hover toma el color del módulo" },
       { sel: ".crumb.is-active", tipo: "punto", lado: "der", ancla: "centro", etiqueta: ".crumb.is-active",
-        desc: "Activa es <span>: se distingue por peso, no por color" },
+        desc: "Activa es <span>: texto --accent del módulo y peso medio" },
       { sel: ".crumb-sep", tipo: "punto", lado: "der", ancla: "fin", etiqueta: ".crumb-sep",
         desc: "Barra en --color-gris-100" }
     ]
@@ -89,9 +110,13 @@ KUI.registrar({
     { nombre: "crumb", tipo: "clase", def: "—",
       desc: "Cada escalón. Inactiva es <code>&lt;a href&gt;</code>; activa es <code>&lt;span&gt;</code>." },
     { nombre: "crumb.is-active", tipo: "clase", def: "—",
-      desc: "La actual. Desde la auditoría 2026-10-12 se distingue por <b>peso</b>, no por color." },
+      desc: "La actual: texto <code>--accent</code> del módulo, peso medio y <code>cursor: default</code>. La auditoría del 2026-10-12 la dejó solo en peso; el 2026-10-21 volvió a teñirse con el acento." },
     { nombre: "crumb-wrap", tipo: "clase", def: "—",
       desc: "Envoltorio de cada miga. No es cosmético: aloja el pin de favoritos, que no puede ir dentro de un <code>&lt;a&gt;</code>." },
+    { nombre: "pin-btn", tipo: "clase", def: "—",
+      desc: "Pin de favoritos de <code>KTFav.pinHTML</code> (20×20 en la miga, <code>--nav-pin</code>; en la activa toma el <code>--accent</code>). A <code>opacity: 0</code> hasta el hover del <code>.crumb-wrap</code> o su propio <code>:focus-visible</code>. Lo emite <code>KT.util.crumbs</code> solo si <code>KTFav</code> está cargado." },
+    { nombre: "button.crumb", tipo: "clase", def: "—",
+      desc: "Miga como <code>&lt;button&gt;</code> para un conmutador interno de modal que no cambia de ruta. <code>shell.css</code> le repone fondo, borde, tipo y tamaño (2026-11-06)." },
     { nombre: "crumb-sep", tipo: "clase", def: "—",
       desc: "Separador <code>/</code> en <code>--color-gris-100</code>." },
     { nombre: "aria-current", tipo: "aria", def: "—",

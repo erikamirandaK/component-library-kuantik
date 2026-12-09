@@ -13,9 +13,9 @@ KUI.registrar({
   estado: "aprobado",
 
   descripcion:
-    "Acción del sistema. Una sola caja de 30px con ocho variantes de color que " +
+    "Acción del sistema. Una sola caja de 30px cuyas variantes de color " +
     "expresan jerarquía, no decoración: el azul confirma, el menta avanza, el " +
-    "gris descarta y el rojo destruye.",
+    "verde verifica, el gris descarta y el rojo destruye.",
 
   fuentes: [
     { tipo: "CSS", ruta: "css/components/kit.css" },
@@ -60,6 +60,15 @@ KUI.registrar({
 '</button>'
     },
     {
+      id: "sec", nombre: "Secundario claro",
+      html:
+'<!-- Pendiente de OK en el prototipo. Hoy solo lo usa el gestor documental\n' +
+'     de Mi expediente (Cancelar, Cerrar y «Nueva carpeta»). -->\n' +
+'<button type="button" class="kt-btn kt-btn--sec">\n' +
+'  <i data-lucide="x"></i> Cancelar\n' +
+'</button>'
+    },
+    {
       id: "menta", nombre: "Avance",
       html:
 '<button type="button" class="kt-btn kt-btn--menta">\n' +
@@ -67,10 +76,19 @@ KUI.registrar({
 '</button>'
     },
     {
-      id: "mint", nombre: "Verificar",
+      id: "verde", nombre: "Verificar",
       html:
-'<button type="button" class="kt-btn kt-btn--mint">\n' +
+'<!-- Se llamaba `--mint` hasta el 2026-11-06. -->\n' +
+'<button type="button" class="kt-btn kt-btn--verde">\n' +
 '  <i data-lucide="check"></i> Verificar\n' +
+'</button>'
+    },
+    {
+      id: "azul", nombre: "Azul",
+      html:
+'<!-- «Ver tutorial» de REPSE › Agregar empleados. -->\n' +
+'<button type="button" class="kt-btn kt-btn--azul">\n' +
+'  <i data-lucide="play"></i> Ver tutorial\n' +
 '</button>'
     },
     {
@@ -96,6 +114,9 @@ KUI.registrar({
 '</button>\n' +
 '<button type="button" class="kt-btn" aria-busy="true">\n' +
 '  <i data-lucide="search"></i> Buscando\n' +
+'</button>\n' +
+'<button type="button" class="kt-btn kt-btn--ghost" aria-busy="true">\n' +
+'  <i data-lucide="download"></i> Descargando\n' +
 '</button>'
     }
   ],
@@ -127,20 +148,24 @@ KUI.registrar({
       desc: "Secundario: fondo blanco, borde <code>--color-borde</code>, texto oscuro." },
     { nombre: "kt-btn--gris", tipo: "clase", def: "—",
       desc: "Descarte (Cancelar). Gris de <code>--color-gris-disabled</code>, para no competir con el primario." },
+    { nombre: "kt-btn--sec", tipo: "clase", def: "—",
+      desc: "Secundario claro de preprod: relleno <code>--color-borde</code>, texto <code>--color-texto-fuerte</code>, hover con <code>brightness(0.94)</code>. Opt-in: hoy solo Cancelar, Cerrar y «Nueva carpeta» del gestor de Mi expediente. Pendiente de OK en el prototipo." },
     { nombre: "kt-btn--menta", tipo: "clase", def: "—",
       desc: "Avance de wizard (Siguiente). El menta significa avance, nunca descarte." },
-    { nombre: "kt-btn--mint", tipo: "clase", def: "—",
-      desc: "Verificar. Verde <code>--color-verde</code>; aclara a <code>--color-verde-100</code> en hover." },
+    { nombre: "kt-btn--verde", tipo: "clase", def: "—",
+      desc: "Verificar. Verde <code>--color-verde</code> en peso regular; aclara a <code>--color-verde-100</code> en hover. <b>Se llamaba <code>--mint</code> hasta el 2026-11-06</b>: se renombró sin cambiar el color para no confundirlo con <code>--menta</code>." },
+    { nombre: "kt-btn--azul", tipo: "clase", def: "—",
+      desc: "Relleno <code>--color-azul</code> con texto blanco; hover con <code>brightness(0.94)</code>. «Ver tutorial» de REPSE › Agregar empleados (2026-11-12)." },
     { nombre: "kt-btn--rojo", tipo: "clase", def: "—",
       desc: "Destructivo (Eliminar)." },
     { nombre: "kt-btn--tonal", tipo: "clase", def: "—",
       desc: "Tonal azul claro (Visualizar). <b>No cambia en hover</b> — ver observación O-15." },
     { nombre: "kt-btn--mod", tipo: "clase", def: "—",
-      desc: "Teñido por el módulo del Expediente RFC: consume <code>--exp</code> del host, que no es un token (O-13)." },
+      desc: "Teñido por el módulo del Expediente RFC: consume <code>--exp</code> del host, que no es un token (O-13). El gestor documental lo dejó el 2026-11-30: sus capas se montan fuera de <code>.kexr</code>, donde <code>--exp</code> no existe, y el botón salía transparente." },
     { nombre: "disabled", tipo: "atributo", def: "false",
       desc: "Atributo nativo. Bloquea el clic; la piel baja a <code>opacity: .5</code> y <code>cursor: not-allowed</code>." },
     { nombre: "aria-busy", tipo: "aria", def: '"false"',
-      desc: 'Con <code>"true"</code> oculta el contenido y centra «…» encima, conservando el ancho del botón.' },
+      desc: 'Con <code>"true"</code> oculta el contenido, centra «...» encima, conserva el ancho del botón y anula los clics. En <code>--ghost</code>, <code>--tonal</code> y <code>--sec</code> los puntos van en color de texto.' },
     { nombre: "aria-label", tipo: "aria", def: "—",
       desc: "Necesario solo si el botón va sin etiqueta visible — que el canon del proyecto no permite." }
   ]

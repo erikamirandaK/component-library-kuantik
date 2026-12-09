@@ -197,7 +197,7 @@ textos, props o previews.
 
 ---
 
-## Dos cosas que conviene saber del motor
+## Lo que conviene saber del motor
 
 ### Los previews viven en un shadow root
 
@@ -224,6 +224,15 @@ en el documento y las estampa en el host de cada preview.
 
 **En esta biblioteca no hay un solo valor de color escrito a mano.** La página de Fundamentos
 también lee cada token en tiempo de ejecución.
+
+### Las animaciones del producto se piden al repositorio
+
+Algunos componentes arman la ruta de sus animaciones **relativa al documento** (`KTTabla` pide
+`assets/animaciones/resultados_no_encontrados.json` para el vacío). En la plataforma el documento vive en la raíz del
+repo; aquí vive en `component-library-kuantik/`, así que esa ruta daría 404. `js/preview.js` reescribe **solo** los
+`fetch` que empiezan por `assets/animaciones/` hacia `REPO`. Lo que va en atributos (`<video src>` de Toast y del
+Diálogo, la imagen de Pegar listado) no pasa por `fetch`: esas fichas dan la ruta del repositorio en su markup o en su
+`init`, y «Ver código» la sigue mostrando como en el producto. Detalle en `INVENTARIO.md` O-31.
 
 ### Tokens propios de la documentación
 

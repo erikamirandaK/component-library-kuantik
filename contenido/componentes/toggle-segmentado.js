@@ -60,7 +60,18 @@ KUI.registrar({
 '  // valor sale de data-val de la opción pulsada\n' +
 '  filtrar(valor);\n' +
 '});' }
-      ] }
+      ] },
+    { id: "deshabilitado", nombre: "Deshabilitado", clase: "kui-surface--izq",
+      html:
+'<!-- Mientras la consulta carga (Fiscal › IVA › Base flujo). La clase va en el\n' +
+'     contenedor, no en las opciones. -->\n' +
+'<div class="kt-campo" style="width:220px">\n' +
+'  <label class="kt-label">Periodicidad</label>\n' +
+'  <div class="kt-toggle is-disabled" aria-disabled="true">\n' +
+'    <button type="button" class="kt-toggle__opt is-active" data-val="mensual">Mensual</button>\n' +
+'    <button type="button" class="kt-toggle__opt" data-val="anual">Anual</button>\n' +
+'  </div>\n' +
+'</div>' }
   ],
 
   anatomia: {
@@ -89,6 +100,10 @@ KUI.registrar({
       desc: "Cada opción, un <code>&lt;button type=\"button\"&gt;</code> de 28px." },
     { nombre: "is-active", tipo: "clase", def: "—",
       desc: "Opción elegida. La conmuta el JS; el CSS no la deduce." },
+    { nombre: "is-disabled", tipo: "clase", def: "—",
+      desc: "En el <code>.kt-toggle</code>: opacidad 0.5, cursor bloqueado y opciones sin clic (<code>pointer-events: none</code>), el mismo tratamiento de <code>.kt-btn:disabled</code>. Opt-in (2026-11-17)." },
+    { nombre: "aria-disabled", tipo: "aria", def: "—",
+      desc: '<code>"true"</code> en el <code>.kt-toggle</code>, junto con <code>.is-disabled</code>: la clase solo pinta.' },
     { nombre: "data-val", tipo: "data", def: "—",
       desc: "Valor que <code>wireToggle</code> entrega al callback. Sin él, el toggle cambia de aspecto pero no filtra." },
     { nombre: "KT.util.wireToggle(root, sel, onChange)", tipo: "opción JS", def: "—",

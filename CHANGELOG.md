@@ -10,6 +10,85 @@ Formato: Keep a Changelog · Versionado: SemVer
 > Criterio: **MAJOR** cuando cambia la estructura de la biblioteca o se elimina un componente ·
 > **MINOR** al agregar componentes o secciones · **PATCH** al corregir textos, props o previews.
 
+## [1.2.0] - 2026-12-09
+
+Sincronización con lo que el prototipo sumó en `dev` desde la 1.0.0 (2026-10-14): ocho componentes que nacieron en
+noviembre y nunca entraron a la biblioteca, y las variantes nuevas de los existentes. Se leyó `dev` en `dd34950`
+(+ `56e6a3e`, solo documentación); el trabajo sin commit de otras sesiones (p. ej. `.vgd-kpi__cols` en `card.css`) no
+se documentó. La biblioteca pasa de 27 a **35 componentes** y de 96 a **176 variantes**.
+
+### Agregado
+
+- **Desplegable con buscador** (`desplegable-con-buscador`, Formulario): `KTDesplegable` · `.kdd`. Cinco variantes
+  (única, abierta, sin coincidencias, punto y campo vacío, múltiple) y 20 props; `punto` y `campoVacio` ⏳ pendientes de OK.
+- **Selector de día del mes** (`selector-de-dia-del-mes`, Formulario): `KTDiaMes` · `.dp.dm`. Tres variantes
+  (recordatorio, abierto, día obligatorio con `sinEspecificar: false`) y 12 props.
+- **Zona de arrastre** (`zona-de-arrastre`, Formulario): `KTDropzone` · `.km-drop`. Cuatro variantes (vacía, con
+  archivo, arrastrando, texto propio) y 11 props.
+- **Pegar listado** (`pegar-listado`, Formulario, ⏳ pendiente de OK R-0): `KTPegarLista` · `.kpl`. Cuatro variantes
+  (vacío, con inválidos, todo válido, editando una fila) con la configuración real de Listas negras y 14 props.
+- **Selector de ítems** (`selector-de-items`, Formulario, ⏳ pendiente de OK R-0): `KTSelectorItems` · `.ksel`. Cuatro
+  variantes (parcial, sin selección, todas, sin ítems) y 10 props.
+- **Calendario de sustituciones** (`calendario-de-sustituciones`, Datos, ⏳ pendiente de OK R-0): `KTCalendarioSust` ·
+  `.kcs`. Cuatro variantes (interactivo, informativo, grupo atenuado, sin cadenas) y 11 props.
+- **Puntos de carga** (`puntos-de-carga`, Retroalimentación): `KTCargando.puntos()` · `.kcargando`. Tres variantes
+  (sola, en tarjetas KPI, en la franja de resultados) y 5 props.
+- **Estado de proceso** (`estado-de-proceso`, Retroalimentación): `KTProcesoEstado` · `.kpe`. Cinco variantes montadas
+  con la API real (placeholder con «Cancelar», Lottie de Estados de cuenta, video con `fondo: "blanco"`, error con
+  `fallar()` y compacta «Recuperando resultados...») y 14 props.
+
+### Cambiado
+
+- **Botón**: variantes «Secundario claro» (`--sec`, ⏳) y «Azul» (`--azul`); «Estados» suma el `aria-busy` de `--ghost`.
+- **Interruptor**: variante «Chico (36×20)» (`.kswitch--sm`) y opción `clase` de `KTSwitch.html`.
+- **Toggle segmentado**: variante «Deshabilitado» (`.is-disabled` + `aria-disabled`).
+- **Barra de filtros** y **Campo de texto**: el error `.kt-help--error` en posición absoluta, sin mover la fila.
+- **Casilla de verificación**: prop `indeterminate`, que documenta que el estado mixto no tiene piel.
+- **Chip de estado**: variantes «Alto contraste» (`--rojo-fuerte`, `--naranja`), «Gris informativo» (`--gris`) y
+  «Al ancho de la celda» (`--bloque`).
+- **Tarjeta**: variantes «Con ícono» y «Con ícono · estados» (`.hz-card--ico` + `.kcard-ico`; cargando, apagada `.is-off` ⏳
+  e informativa) y «Con desglose» (`.fp-kpi` ⏳); props de `.hz-resumen[data-cols]` (1 a 12) y `.hz-tit`.
+- **Tabla**: siete variantes nuevas (header primario, checkbox de estado, pie con piel de fila, compacta, tabla de
+  líneas, tarjetas < 1536px, error o carga) y el vacío único con animación; props `vacioAnimacion`, `checkControlado`,
+  `tarjetas`, `refrescar()`, `KTTabla.vacioFila/vacioBloque/animaVacio` y `--kt-nest-tono`.
+- **Toast**: variantes «Atención», «Error» y «Éxito animado» con la animación de proceso, `posicion` y `cerrar`.
+- **Tooltip**: variante «Varias partes» (`data-tip-lineas`) y el teclado (foco visible, Escape).
+- **Aviso**: variantes «Error» (`--error`) y «Ámbar» (`--ambar`, ⏳).
+- **Pestañas de sub-filtro**: variantes «Con logotipo» y «Tarjetas (no caben)» (`.ktabs--tarjetas` ⏳); esquinas cóncavas.
+- **Migas de pan**: variantes «Con pin de favoritos» y «En un modal» (`button.crumb`).
+- **Paginación**: variante «Color del contexto» (`--col`) y el `role="navigation"` del contenedor.
+- **Stepper de panel**: variantes «Correos con validación», «Banda de conteo» y «Wizard horizontal» (`KTStepper.wizard`).
+- **Selector de fecha**: variantes «Años desde 2012 · hasta hoy» y «Texto mientras está abierto».
+- **Selector de periodo**: popovers reales de meses y de días; la anatomía muestra el flujo guiado Desde/Hasta.
+- **Panel lateral**: variantes «Botonera en el cuerpo» (`.kds-btns--centro`) y «Guarda de cierre» (`antesDeCerrar`).
+- **Modal**: variante «Tarjetas de opción 2×2» (`.km-opciones--2x2`).
+- **Diálogo de confirmación**: reescrito sobre `.kdoc-res`; variantes «Éxito», «Aviso», «Error», «Varios a la vez» y
+  «Confirmación con botones» (`open({ dialog: true })`, en lugar de «Apilado»).
+- **Capa apilada**: los ejemplos salen de llamados reales («Vigencia personalizada» y la confirmación del gestor).
+- **Motor** (`js/preview.js`): los `fetch` a `assets/animaciones/` se reescriben hacia el repositorio, para que el vacío
+  animado de la tabla cargue desde la biblioteca (INVENTARIO O-31). Tabla y Selector de ítems cargan
+  `proceso-estado.js`, del que depende esa animación.
+
+### Corregido
+
+- **Botón**: la variante «Verificar» usaba `.kt-btn--mint`, renombrada a `--verde` el 2026-11-06, y se veía como el primario.
+- **Select**: la anatomía hablaba de la flecha nativa; desde el 2026-10-21 lleva chevron propio.
+- **Toast**: `"success"` ya no figura como la única variante.
+- **Aviso**: `.kaviso__accion` va en el botón, no en un envoltorio.
+- **Migas de pan**: la miga activa va en `--accent` y peso medio (desde el 2026-10-21), no solo en peso.
+- **Pestañas de sub-filtro**: el desbordamiento es `flex-wrap` y luego tarjetas, no scroll horizontal; `util.js` entra
+  a sus assets.
+- **Tarjeta**: «Borde de acento» pasa a «Tarjeta que filtra», con la anatomía real de `.hz-card`.
+- **Tabla**: el chip de Estatus usa la base `.chip`, no la familia congelada `kdoc-est`; «Sin resultados» ya no pasa un
+  `vacio` que el componente ignora.
+- **Diálogo de confirmación**: «Acuse» y «Tono de advertencia» mostraban el `.kdialog` anterior al 2026-10-21 (pendiente
+  de la 1.1.0); salen `icon`, `apilar`, `fab` y el `autoClose` de 2200.
+- **Selector de periodo**: el popover se abría y cerraba en el mismo clic dentro del preview; estado «nuevo» → aprobado.
+- **Capa apilada**: estado «pendiente de validación» → aprobado (`capa.md` ✅ desde el 2026-11-06).
+- **Stepper de panel**: el lápiz de «Paso cumplido» salía sin estilo (faltaban `emision-retenciones.css` y `.ker`).
+- **Selector de fecha**: el recuento de usos pasa de 41 a 58 archivos (2026-11-06).
+- **INVENTARIO § 4.1**: el total seguía en 25 desde la 1.0.0.
+
 ## [1.1.1] - 2026-12-09
 
 ### Cambiado

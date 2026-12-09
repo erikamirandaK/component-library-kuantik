@@ -79,6 +79,8 @@ KUI.registrar({
       desc: "Nativo. <code>opacity: .5</code>, fondo <code>--color-superficie</code> y cursor bloqueado." },
     { nombre: "aria-label", tipo: "aria", def: "—",
       desc: "Obligatorio cuando la casilla va sola en una celda, sin etiqueta visible." },
+    { nombre: "indeterminate", tipo: "opción JS", def: "false",
+      desc: "Propiedad del DOM que <code>KTSelectorItems</code> y <code>KTDesplegable</code> (<code>multiple</code>) ponen en «Seleccionar todos» con selección parcial. <b><code>checkbox.css</code> no le da piel</b>: con <code>appearance: none</code>, la casilla mixta se ve igual que una sin marcar." },
     { nombre: "thead-mod", tipo: "clase", def: "—",
       desc: "En un header relleno con el acento, el par se invierte: la caja toma el foreground del header y el check, su fondo." }
   ]

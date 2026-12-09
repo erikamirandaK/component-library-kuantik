@@ -14,14 +14,16 @@ KUI.registrar({
 
   descripcion:
     "Sub-filtro de un listado, con la barra inferior en el color del módulo. " +
-    "No sustituye a las pestañas del topbar: aquellas navegan, estas filtran lo que ya está en pantalla.",
+    "No sustituye a las pestañas del topbar: aquellas navegan, estas filtran lo que ya está en pantalla. " +
+    "Si no caben en una línea, el mismo componente se pinta como tarjetas.",
 
   fuentes: [
     { tipo: "CSS", ruta: "css/components/crumbtabs.css" },
     { tipo: "JS", ruta: "js/components/crumbtabs.js" },
     { tipo: "Ficha", ruta: "js/components/fichas/crumbtabs.md" }
   ],
-  assets: { css: ["css/base.css", "css/components/crumbtabs.css"], js: ["js/core/icons.js", "js/components/crumbtabs.js"] },
+  /* crumbtabs.js escapa con KT.util.esc desde el 2026-11-06: util.js va antes. */
+  assets: { css: ["css/base.css", "css/components/crumbtabs.css"], js: ["js/core/icons.js", "js/core/util.js", "js/components/crumbtabs.js"] },
   modulo: "fiscal",
   anchoPreview: true,
 
@@ -71,7 +73,55 @@ KUI.registrar({
             { label: "Contactos", ico: "users" }
           ], "Fiscal", function () {});
         }
-      } }
+      } },
+    { id: "img", nombre: "Con logotipo", clase: "kui-surface--ancho",
+      html: '<div id="kui-tabs-4"></div>',
+      init: function (s) {
+        var el = s.querySelector("#kui-tabs-4");
+        if (el && window.KT && KT.crumbtabs) {
+          KT.crumbtabs(el, [
+            { label: "LEGAL", ico: "scale" },
+            { label: "SAT", img: "https://d2ktx653fomn11.cloudfront.net/icons-2023/SATColor.svg" },
+            { label: "INFONAVIT", img: "https://d2ktx653fomn11.cloudfront.net/front-logos/INFONAVIT.png" },
+            { label: "IMSS", img: "https://d2ktx653fomn11.cloudfront.net/front-logos/IMSS.png" },
+            { label: "STPS", ico: "briefcase-business" }
+          ], "SAT", function () {});
+        }
+      },
+      codigo: [
+        { titulo: "JS", txt:
+'// Categorías del Gestor de documentos de REPSE: los logotipos oficiales\n' +
+'// van con `img` y nunca se recolorean; el resto con `ico`.\n' +
+'KT.crumbtabs(el, [\n' +
+'  { label: "LEGAL", ico: "scale" },\n' +
+'  { label: "SAT", img: "https://d2ktx653fomn11.cloudfront.net/icons-2023/SATColor.svg" },\n' +
+'  { label: "INFONAVIT", img: "https://d2ktx653fomn11.cloudfront.net/front-logos/INFONAVIT.png" },\n' +
+'  { label: "IMSS", img: "https://d2ktx653fomn11.cloudfront.net/front-logos/IMSS.png" },\n' +
+'  { label: "STPS", ico: "briefcase-business" }\n' +
+'], "SAT", pintaCategoria);' }
+      ] },
+    { id: "tarjetas", nombre: "Tarjetas (no caben)", clase: "kui-surface--ancho",
+      html: '<div id="kui-tabs-5"></div>',
+      init: function (s) {
+        var el = s.querySelector("#kui-tabs-5");
+        if (el && window.KT && KT.crumbtabs) {
+          KT.crumbtabs(el, [
+            { label: "Estructura y esquema" }, { label: "Criptografía y certificados" },
+            { label: "Identificación fiscal" }, { label: "Moneda y comercio exterior" },
+            { label: "Impuestos y objeto de impuesto" }, { label: "Aritmética fiscal" },
+            { label: "Catálogos SAT" }, { label: "Fechas y vigencia" },
+            { label: "Timbrado" }, { label: "Validación estructural final" }
+          ], "Identificación fiscal", function () {});
+        }
+      },
+      codigo: [
+        { titulo: "JS", txt:
+'// Ninguna vista declara la forma de tarjetas: KT.crumbtabs.ajusta(el) mide\n' +
+'// en forma de carpeta y, si alguna pestaña baja de renglón, pone\n' +
+'// .ktabs--tarjetas. Un ResizeObserver vuelve a medir al cambiar el ancho.\n' +
+'KT.crumbtabs(el, subgrupos.map(function (s) { return { label: s.n }; }),\n' +
+'  activo, function (label) { activo = label; pinta(); });' }
+      ] }
   ],
 
   anatomia: {
@@ -91,13 +141,21 @@ KUI.registrar({
       { sel: ".ktab:not(.is-active)", tipo: "punto", lado: "der", ancla: "centro", etiqueta: ".ktab",
         desc: "Mín. 120px, alto 35px; inactiva va sobre fondo transparente" },
       { sel: ".ktab.is-active", tipo: "punto", lado: "der", ancla: "fin", dy: -12, etiqueta: "::before r12",
-        desc: "Esquinas superiores redondeadas; -2px de margen funde la activa con la barra" }
+        desc: "Esquinas superiores redondeadas; -2px de margen funde la activa con la barra" },
+      { sel: ".ktab.is-active", tipo: "punto", lado: "der", ancla: "fin", dx: 4, dy: 14, etiqueta: "::after cóncavas",
+        desc: "Dos radiales de 8px en --ktab-bg abren la activa hacia la línea; la primera no lleva curva izquierda" }
     ]
   },
 
   props: [
     { nombre: "ktabs", tipo: "clase", def: "—",
-      desc: "Barra contenedora. Lleva <code>role=\"tablist\"</code> y scroll horizontal sin barra visible." },
+      desc: "Barra contenedora. Lleva <code>role=\"tablist\"</code>. Si las pestañas no caben, siguen en el renglón siguiente (<code>flex-wrap</code>) y el componente pasa a la forma de tarjetas." },
+    { nombre: "ktabs--tarjetas", tipo: "clase", def: "—",
+      desc: "Forma de tarjetas (2026-11-30, regla de plataforma): sin línea inferior ni esquinas cóncavas; cada pestaña es blanca con <code>--shadow-sm</code> y radio md, gris claro al pasar el puntero, y la activa rellena con <code>--ktab-bg</code>. <b>Ninguna vista la declara</b>. Pendiente de OK en el prototipo." },
+    { nombre: "KT.crumbtabs.ajusta(el)", tipo: "opción JS", def: "—",
+      desc: "Mide en forma de carpeta si alguna pestaña baja de renglón y solo entonces pone <code>.ktabs--tarjetas</code>. La llama el propio componente al pintar y un <code>ResizeObserver</code> cuando cambia el ancho." },
+    { nombre: "--ktab-bg", tipo: "atributo", def: "--accent-tabla",
+      desc: "Variable local con el fondo de la activa (y de sus esquinas cóncavas). Una variante que cambie el fondo, como las pestañas de autoridad del perfil de cumplimiento, la sobrescribe." },
     { nombre: "ktab", tipo: "clase", def: "—",
       desc: "Cada pestaña, un <code>&lt;button role=\"tab\"&gt;</code> de 35px y 120px mínimo." },
     { nombre: "ktab.is-active", tipo: "clase", def: "—",

@@ -39,6 +39,29 @@ KUI.registrar({
 '<span class="chip chip--punto chip--amarillo">Por vencer</span>\n' +
 '<span class="chip chip--punto chip--rojo">Vencido</span>\n' +
 '<span class="chip chip--punto chip--azul">En proceso</span>' },
+    { id: "contraste", nombre: "Alto contraste", clase: "kui-surface--fila",
+      html:
+'<!-- Texto teñido sobre el fondo claro de su familia, relleno 4 × 12 y sin punto.\n' +
+'     Estado de Clientes › Portal › REPSE (2026-11-12). -->\n' +
+'<span class="chip chip--rojo-fuerte">Con faltantes</span>\n' +
+'<span class="chip chip--naranja">Cumplimiento parcial</span>' },
+    { id: "gris", nombre: "Gris informativo", clase: "kui-surface--fila",
+      html:
+'<!-- Sin punto, texto --color-texto-sec; elipsis si no cabe en la columna.\n' +
+'     Columna Tipo del gestor documental y Motivo de Fiscal › IVA › No considerados. -->\n' +
+'<span class="chip chip--gris">PDF</span>\n' +
+'<span class="chip chip--gris">IMAGEN</span>' },
+    { id: "bloque", nombre: "Al ancho de la celda", clase: "kui-surface--izq",
+      html:
+'<!-- `.chip--bloque`: el chip ocupa el ancho de su celda y el contenido va a la izquierda,\n' +
+'     así que en una columna todos miden lo mismo. El rótulo va en <span> para recortarse\n' +
+'     sin perder el punto; el completo viaja en data-tip. Columna Validación de\n' +
+'     Fiscal › Validaciones Anexo 20 (190px, `izq`). -->\n' +
+'<div style="width:190px;display:flex;flex-direction:column;gap:8px">\n' +
+'  <span class="chip chip--punto chip--bloque" style="--chip-punto: var(--color-lima)" data-tip="PUE 99"><span>PUE 99</span></span>\n' +
+'  <span class="chip chip--punto chip--bloque" style="--chip-punto: var(--color-naranja-200)" data-tip="N/C sin Doc. Relacionado"><span>N/C sin Doc. Relacionado</span></span>\n' +
+'  <span class="chip chip--punto chip--bloque" style="--chip-punto: var(--color-rojo)" data-tip="Factura intermediario pagos &gt; $2,000"><span>Factura intermediario pagos &gt; $2,000</span></span>\n' +
+'</div>' },
     { id: "er", nombre: "Badge E/R", clase: "kui-surface--fila",
       html:
 '<!-- Cuadrado de una letra: NO es un .chip, es clase hermana. -->\n' +
@@ -86,6 +109,14 @@ KUI.registrar({
       desc: "Error o vencido. Fondo <code>--color-rojo-50</code>, punto <code>--color-rojo</code>." },
     { nombre: "chip--azul", tipo: "clase", def: "—",
       desc: "Estado intermedio «En proceso». Nació con la bandeja de Solicitudes." },
+    { nombre: "chip--bloque", tipo: "clase", def: "—",
+      desc: "El chip ocupa el <b>ancho de su celda</b> y su contenido va a la izquierda: en una columna todos miden lo mismo. El rótulo va en <code>&lt;span&gt;</code> y se recorta con elipsis; el texto completo, en <code>data-tip</code>. La columna se declara <code>izq</code>." },
+    { nombre: "chip--gris", tipo: "clase", def: "—",
+      desc: "Gris informativo <b>sin punto</b>: texto <code>--color-texto-sec</code> sobre el <code>--color-superficie</code> de la base, con elipsis si no cabe (<code>inline-block</code>)." },
+    { nombre: "chip--rojo-fuerte", tipo: "clase", def: "—",
+      desc: "Alto contraste: texto <code>--color-rojo-600</code> sobre <code>--color-rojo-75</code>, relleno 4 × 12. «Con faltantes» de REPSE." },
+    { nombre: "chip--naranja", tipo: "clase", def: "—",
+      desc: "Alto contraste: texto <code>--color-naranja-700</code> sobre <code>--color-naranja-50</code>, relleno 4 × 12. «Cumplimiento parcial» de REPSE y «Requiere atención» de la tarjeta con ícono." },
     { nombre: "--chip-punto", tipo: "opción JS", def: "currentColor",
       desc: "Color del punto. Lo fija cada modificador; se puede forzar desde el contenedor." },
     { nombre: "chip-er", tipo: "clase", def: "—",

@@ -104,6 +104,23 @@ KUI.registrar({
 '    <button type="button" class="kt-btn"><i data-lucide="search"></i> Buscar</button>\n' +
 '  </div>\n' +
 '</div>' },
+    { id: "error", nombre: "Error sin mover la fila", clase: "kui-surface--ancho",
+      html:
+'<!-- Dentro de la barra, el error de KTInput cuelga bajo el campo en posición\n' +
+'     absoluta (2026-11-04): los vecinos no se mueven al teclear un RFC inválido. -->\n' +
+'<div class="kt-filtros">\n' +
+'  <div class="kt-campo" style="width:200px">\n' +
+'    <label class="kt-label" for="e-rfc">RFC</label>\n' +
+'    <input id="e-rfc" class="kt-input" value="XAXX01" data-clear data-validate="rfc" />\n' +
+'  </div>\n' +
+'  <div class="kt-campo">\n' +
+'    <label class="kt-label" for="e-tipo">Tipo</label>\n' +
+'    <select id="e-tipo" class="kt-select"><option>Todos</option><option>Ingreso</option></select>\n' +
+'  </div>\n' +
+'  <div class="kt-campo">\n' +
+'    <button type="button" class="kt-btn"><i data-lucide="search"></i> Buscar</button>\n' +
+'  </div>\n' +
+'</div>' },
     { id: "cargando", nombre: "Buscando", clase: "kui-surface--ancho",
       html:
 '<div class="kt-filtros">\n' +
@@ -153,6 +170,8 @@ KUI.registrar({
       desc: "Oculta el campo de verdad. La regla existe porque <code>display: flex</code> le gana al <code>[hidden]</code> del navegador." },
     { nombre: "kt-label", tipo: "clase", def: "—",
       desc: "Etiqueta del campo, 4px por encima del control." },
+    { nombre: "kt-help--error", tipo: "clase", def: "—",
+      desc: "Mensaje de error que pinta <code>KTInput</code>. Como hijo directo de un <code>.kt-campo</code> de la barra va en <code>position: absolute</code> bajo el control y sin salto de línea: en flujo alargaba el campo y, como la barra alinea por abajo, movía a los vecinos (2026-11-04)." },
     { nombre: "Qué admite", tipo: "opción JS", def: "—",
       desc: "Campo de texto, Select, Toggle segmentado, Selector de fecha, Selector de periodo y Botón: cada uno dentro de su <code>.kt-campo</code>." }
   ]

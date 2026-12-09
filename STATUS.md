@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-12-09 · **Versión:** v1.1.1 · **27 de 27 componentes**
+**Actualizado:** 2026-12-09 · **Versión:** v1.2.0 · **35 de 35 componentes**
 
 ## Avance
 
@@ -14,6 +14,8 @@
 | 4 · Página + 3 pilotos | ✅ Botón · Campo de texto · Tabla |
 | 4b · Marca, Poppins, degradado y limpieza del detalle | ✅ |
 | 5 · 22 componentes restantes | ✅ **Completos** |
+| 1.1.0 / 1.1.1 · auditoría de patrones del prototipo | ✅ 27 componentes · OK R-0 de Erika |
+| 1.2.0 · componentes de noviembre y variantes al día | ✅ 35 componentes · 176 variantes |
 
 La 1.0.0 se mantiene mientras se arma: lo que cambie durante el armado se refleja en su entrada
 del changelog, no abre versión nueva. El versionado por incrementos empieza en la 1.0.1.
@@ -34,18 +36,37 @@ Erika aprueba). Erika dio el **OK R-0** a los cinco componentes el mismo 2026-12
 `estado: "aprobado"` y las fichas del prototipo quedaron en ✅. Verificado en navegador: las 27 fichas montan sin errores de
 consola y las variantes nuevas renderizan con el CSS del repositorio.
 
-**Pendiente que dejó esta ronda:** las variantes «Acuse» y «Tono de advertencia» del Diálogo de
-confirmación siguen mostrando el markup `.kdialog` anterior al 2026-10-21; desde esa fecha
-`KTModal.dialog` emite la tarjeta `.kdoc-res` (la de la variante nueva «Acuse de descarga»). Se actualizan
-en una ronda propia.
+~~**Pendiente que dejó esta ronda:** las variantes «Acuse» y «Tono de advertencia» del Diálogo de
+confirmación siguen mostrando el markup `.kdialog` anterior al 2026-10-21.~~ **Resuelto en la 1.2.0:** el diálogo se
+reescribió sobre `.kdoc-res`, la tarjeta que emite `KTModal.dialog`.
+
+## 1.2.0 · 2026-12-09 · componentes de noviembre y variantes al día
+
+Pedido de Erika: actualizar la biblioteca con todo lo que el prototipo sumó en `dev` desde la 1.0.0, componentes
+nuevos y variantes nuevas de los existentes. Se leyó `dev` en `dd34950` (+ `56e6a3e`, solo documentación).
+
+| Qué | Dónde |
+|---|---|
+| **Nuevos (aprobados):** Desplegable con buscador · Selector de día del mes · Zona de arrastre (Formulario) · Puntos de carga · Estado de proceso (Retroalimentación) | sus archivos en `contenido/componentes/` |
+| **Nuevos (⏳ pendientes de OK R-0 en el prototipo):** Pegar listado · Selector de ítems (Formulario) · Calendario de sustituciones (Datos) | llevan `estado: "pendiente de OK R-0"`; al aprobarse basta cambiar ese campo |
+| **Al día:** las 25 fichas que tenían variantes, props o datos viejos (Barra de progreso, Centro de control, Franjas y Título de gráfica ya lo estaban) | detalle en `CHANGELOG.md` 1.2.0 |
+| Motor | `js/preview.js` reescribe los `fetch` de `assets/animaciones/` hacia el repositorio (vacío animado de la tabla) |
+| Versión, orden y documentos | `manifiesto.js` (1.2.0 · 2026-12-09) · `index.html` · `CHANGELOG.md` · `INVENTARIO.md` § 3, 3.1, 4.1, 4.3, 5 (O-23 a O-40), 6 y 7 |
+
+**Verificado en navegador** (Chromium headless, 1440px): las 35 fichas montan sin errores de consola ni 404, las 176
+variantes renderizan con contenido, la anatomía resuelve en todas y el listado monta las 35 miniaturas con los
+contadores por categoría (2 · 14 · 7 · 3 · 5 · 4).
+
+**Lo que no entró:** `.vgd-kpi__cols` (Tarjeta) y el resto del trabajo sin commit de otra sesión en el prototipo;
+`KTVigencia`, `KTPickRFC` y las demás funcionalidades compuestas, que siguen fuera por decisión (`INVENTARIO.md` § 4.4).
 
 ## Gate abierto
 
 Lo que conviene revisar antes de dar por cerrada la 1.0.0:
 
 1. **Las descripciones de uso** de los 25 componentes: son la parte que no sale del código.
-2. Las **6 descripciones marcadas `TODO: validar`** — `INVENTARIO.md` §6.
-3. El nivel de detalle de la **tabla de props**: hoy va de 5 filas (Select) a 21 (Tabla).
+2. Las **9 descripciones marcadas `TODO: validar`** — `INVENTARIO.md` §6 (tres nuevas en la 1.2.0).
+3. El nivel de detalle de la **tabla de props**: hoy va de 3 filas (Franjas) a 27 (Tabla).
 4. Si falta documentar algún estado o variante que sí exista en el código.
 
 ## Decisiones cerradas
@@ -53,8 +74,8 @@ Lo que conviene revisar antes de dar por cerrada la 1.0.0:
 **Alcance y taxonomía**
 
 - Nombres y categorías **en español**; el inglés viaja como alias de búsqueda.
-- **6 categorías**: Acciones (2) · Formulario (9) · Datos (4) · Navegación (3) ·
-  Retroalimentación (3) · Superposiciones (4).
+- **6 categorías**: Acciones (2) · Formulario (14) · Datos (7) · Navegación (3) ·
+  Retroalimentación (5) · Superposiciones (4).
 - **Sin categoría «Flujos».** La biblioteca documenta componentes; *Stepper de panel* cierra
   Formulario.
 - Un flujo que necesita varios componentes **no abre ficha**. Esa relación vive en
@@ -110,11 +131,16 @@ Lo que conviene revisar antes de dar por cerrada la 1.0.0:
 
 ## Pendientes registrados
 
-- **6 descripciones de uso** por validar — `INVENTARIO.md` §6.
-- **22 observaciones** sobre el repositorio — `INVENTARIO.md` §5. No se corrigen aquí; son insumo
-  para el proyecto. Dos (O-1 y O-2) ya las resolvió la actualización de `DESIGN.md`.
+- **9 descripciones de uso** por validar — `INVENTARIO.md` §6.
+- **40 observaciones** sobre el repositorio — `INVENTARIO.md` §5 (O-23 a O-40 son de la 1.2.0). No se
+  corrigen aquí; son insumo para el proyecto. Dos (O-1 y O-2) ya las resolvió la actualización de `DESIGN.md`.
+- **3 componentes ⏳ pendientes de OK R-0** en el prototipo: Pegar listado, Selector de ítems y Calendario de
+  sustituciones. Al aprobarse, se cambia `estado` en su archivo y su fila en `INVENTARIO.md` §3.
 - Tres grupos se documentan con markup estático porque su JS delega en `document` y no alcanza al
   shadow root: **Tooltip**, **Toast** y las **superposiciones**. El contrato y la anatomía son
   reales; lo que no corre es la animación de apertura.
+- Límites del shadow root que se rodean en el preview, no en el producto: el clic fuera de `KTDpPeriodo`
+  (O-35) y el escucha de `paste` de `KTPegarLista`, que vive en el documento (un pegado dentro del campo
+  de edición de una fila se toma como pegado de listado; solo pasa en la biblioteca).
 - `.claude/launch.json` sirve el directorio padre para previsualizar en local. No hace falta para
   abrir `index.html`.

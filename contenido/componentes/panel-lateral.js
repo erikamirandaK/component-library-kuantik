@@ -21,7 +21,8 @@ KUI.registrar({
     { tipo: "CSS", ruta: "css/components/drawer.css" },
     { tipo: "Ficha", ruta: "js/components/fichas/drawer.md" }
   ],
-  assets: { css: ["css/base.css", "css/components/kit.css", "css/shell.css", "css/components/drawer.css"], js: [] },
+  /* modal.css: los formularios del drawer reutilizan los átomos `km-*` (regla de drawer.md). */
+  assets: { css: ["css/base.css", "css/components/kit.css", "css/shell.css", "css/components/modal.css", "css/components/drawer.css"], js: [] },
   modulo: "datahub",
   anchoPreview: true,
 
@@ -102,7 +103,69 @@ KUI.registrar({
 '      <div class="kdrawer__body" style="color:var(--color-gris-suave)">El panel se topa con el borde del contenedor.</div>\n' +
 '    </aside>\n' +
 '  </div>\n' +
-'</div>' }
+'</div>' },
+    { id: "centro", nombre: "Botonera en el cuerpo", clase: "kui-surface--ancho",
+      html:
+'<!-- Fiscal › IVA › Excluir del pre-cálculo (2026-11-17): sin `foot`; la botonera va\n' +
+'     DENTRO del cuerpo, centrada bajo el campo, con botones de 224px. -->\n' +
+'<div class="kui-marco" style="height:460px">\n' +
+'  <div class="kdrawer-backdrop open"></div>\n' +
+'  <div class="kui-marco__panel">\n' +
+'    <aside class="kdrawer open" role="dialog" aria-label="Excluir del pre-cálculo" style="--kdrawer-w:600px">\n' +
+'      <button type="button" class="kdrawer__close" aria-label="Cerrar"><i data-lucide="x"></i></button>\n' +
+'      <div class="kdrawer__head"><i data-lucide="ban"></i><b>Excluir del pre-cálculo</b></div>\n' +
+'      <div class="kdrawer__body">\n' +
+'        <div class="kds"><div class="kds-col">\n' +
+'          <div class="kds-banner kds-banner--conteo"><span>Facturas seleccionadas</span><b>3</b></div>\n' +
+'          <div class="km-campo"><label for="kui-exc-motivo"><b>*</b>Motivo de exclusión</label>\n' +
+'            <select id="kui-exc-motivo"><option value="">-- Seleccione una opción --</option></select></div>\n' +
+'          <div class="kds-btns kds-btns--centro">\n' +
+'            <button type="button" class="kt-btn kt-btn--rojo"><i data-lucide="arrow-left"></i> Cancelar</button>\n' +
+'            <button type="button" class="kt-btn"><i data-lucide="ban"></i> Excluir facturas</button>\n' +
+'          </div>\n' +
+'        </div></div>\n' +
+'      </div>\n' +
+'    </aside>\n' +
+'  </div>\n' +
+'</div>' },
+    { id: "guarda", nombre: "Guarda de cierre", clase: "kui-surface--ancho",
+      html:
+'<!-- `antesDeCerrar` (2026-11-09, Importar estado de cuenta): mientras procesa o\n' +
+'     revisa, cerrar pregunta antes. La pregunta es de la vista (KTBancos.pregunta);\n' +
+'     lo que aporta el drawer es la guarda. Ver «Ver código». -->\n' +
+'<div class="kui-marco" style="height:460px">\n' +
+'  <div class="kdrawer-backdrop open"></div>\n' +
+'  <div class="kui-marco__panel">\n' +
+'    <aside class="kdrawer open" role="dialog" aria-label="Importar estado de cuenta" style="--kdrawer-w:600px">\n' +
+'      <button type="button" class="kdrawer__close" aria-label="Cerrar"><i data-lucide="x"></i></button>\n' +
+'      <div class="kdrawer__head"><i data-lucide="upload"></i><b>Importar estado de cuenta</b></div>\n' +
+'      <div class="kdrawer__body" style="color:var(--color-gris-suave)">Procesando el archivo…</div>\n' +
+'    </aside>\n' +
+'  </div>\n' +
+'</div>',
+      codigo: [
+        { titulo: "JS", txt:
+'var d = KTDrawer.open({\n' +
+'  icon: "upload",\n' +
+'  title: "Importar estado de cuenta",\n' +
+'  body: cuerpoHTML,\n' +
+'  fab: fab,\n' +
+'  // ×, chevron, ESC, clic fuera y abrir otro drawer encima la consultan;\n' +
+'  // la navegación del router (close(true)) no.\n' +
+'  antesDeCerrar: function (cerrar) {\n' +
+'    if (!procesando) return true;\n' +
+'    KTBancos.pregunta({\n' +
+'      titulo: "¿Quieres cerrar y cancelar el procesamiento?",\n' +
+'      cancelar: "Seguir procesando", accion: "Cancelar y cerrar",\n' +
+'      icono: "circle-stop", onOk: cerrar\n' +
+'    });\n' +
+'    return false;            // detiene el cierre; `cerrar()` lo completa después\n' +
+'  }\n' +
+'});\n' +
+'if (!d) return;             // la guarda del drawer anterior frenó el reemplazo\n' +
+'\n' +
+'d.ancho("1200px");          // cambia el ancho del drawer abierto, con transición' }
+      ] }
   ],
 
   anatomia: {
@@ -146,8 +209,18 @@ KUI.registrar({
       desc: "Acción del centro de control que lo abrió: se resalta con <code>.is-drawer-active</code>." },
     { nombre: "onClose()", tipo: "evento", def: "—",
       desc: "Corre en cualquier cierre: ×, chevron, clic fuera, ESC o navegación del router." },
+    { nombre: "antesDeCerrar(cerrar)", tipo: "opción JS", def: "—",
+      desc: "Guarda opcional (2026-11-09). Si devuelve <code>false</code>, detiene el cierre que pide la persona (×, chevron, ESC, clic fuera <b>y abrir otro drawer encima</b>); puede llamar <code>cerrar()</code> después, p. ej. al confirmar un diálogo. La navegación del router no la consulta." },
+    { nombre: "retorno de open()", tipo: "opción JS", def: "—",
+      desc: "<code>{ el, body, close, ancho(w) }</code>, o <code>null</code> si la guarda del drawer abierto frenó el reemplazo: quien pueda abrirse con una guarda viva lo comprueba." },
+    { nombre: "ancho(w)", tipo: "opción JS", def: "—",
+      desc: "Cambia el ancho del drawer ya abierto; <code>.kdrawer</code> anima <code>width</code> con la misma curva que la entrada." },
+    { nombre: "ESC con un modal encima", tipo: "evento", def: "—",
+      desc: "No cierra el drawer: si hay un <code>.kmodal-backdrop.open</code>, la tecla es del modal (2026-11-09; antes cerraba los dos)." },
+    { nombre: "kds-btns--centro", tipo: "clase", def: "—",
+      desc: "Botonera <b>dentro del cuerpo</b>, centrada bajo el campo, con botones de 224px (Fiscal › IVA, 2026-11-17). <code>.kds-btns</code> y <code>--end</code> no cambian." },
     { nombre: "KTDrawer.close(instantaneo)", tipo: "opción JS", def: "false",
-      desc: "Con <code>true</code> quita el panel sin animar. Es lo que usa el router al navegar." },
+      desc: "Con <code>true</code> quita el panel sin animar y sin consultar <code>antesDeCerrar</code>. Es lo que usa el router al navegar." },
     { nombre: "KTDrawer.abierto", tipo: "opción JS", def: "false",
       desc: "Getter de solo lectura: dice si hay un drawer vivo." },
     { nombre: "has-drawer", tipo: "clase", def: "—",

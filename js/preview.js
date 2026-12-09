@@ -22,6 +22,24 @@ window.KUIPreview = (function () {
      se cambia AQUÍ y en el README. */
   var REPO = "../kuantik_prototipo/";
 
+  /* ---- Animaciones que el producto pide por `fetch` ----------------------
+     Algunos componentes piden sus animaciones con una ruta relativa AL
+     DOCUMENTO (`KTTabla` → "assets/animaciones/resultados_no_encontrados.json"
+     para el vacío). En la plataforma el documento está en la raíz del repo; aquí
+     está en component-library-kuantik/, así que la ruta caería en la carpeta de
+     la biblioteca y daría 404. Se reescribe SOLO ese prefijo y SOLO en `fetch`:
+     el resto de las peticiones no se toca, y el markup que copia quien lee la
+     ficha sigue diciendo `assets/…`, como en el producto. */
+  var PREFIJO_ANIM = "assets/animaciones/";
+  if (window.fetch && !window.fetch.__kui) {
+    var fetchOriginal = window.fetch;
+    window.fetch = function (recurso, opciones) {
+      if (typeof recurso === "string" && recurso.indexOf(PREFIJO_ANIM) === 0) recurso = REPO + recurso;
+      return fetchOriginal.call(this, recurso, opciones);
+    };
+    window.fetch.__kui = true;
+  }
+
   /* ---- Carga de los JS del producto --------------------------------------
      Son scripts clásicos que cuelgan de `window` (KT, KTTabla, KTDp…), así que
      viven en el DOCUMENTO, no en el shadow root. Se cargan una sola vez y en

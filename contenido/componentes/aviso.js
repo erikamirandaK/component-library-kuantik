@@ -43,15 +43,38 @@ KUI.registrar({
 '</div>' },
     { id: "accion", nombre: "Con botón", clase: "kui-surface--ancho",
       html:
-'<!-- El botón es el `Show Button` opcional del componente de Figma. -->\n' +
-'<div class="kaviso">\n' +
-'  <span class="kaviso__ico"><i data-lucide="search"></i></span>\n' +
+'<!-- El botón es el `Show Button` opcional del componente de Figma: la clase\n' +
+'     `kaviso__accion` va en el propio botón, como lo emiten los drawers de bancos. -->\n' +
+'<div class="kaviso" role="note">\n' +
+'  <span class="kaviso__ico"><i data-lucide="info"></i></span>\n' +
 '  <div class="kaviso__cuerpo">\n' +
-'    <b class="kaviso__titulo">Buscar comprobantes</b>\n' +
-'    <span>Selecciona un periodo para traer los CFDI del SAT.</span>\n' +
+'    <b class="kaviso__titulo">Consulta el detalle de la cuenta</b>\n' +
+'    <span>Revisa, filtra y edita los movimientos importados en el Visor de transacciones bancarias.</span>\n' +
 '  </div>\n' +
-'  <div class="kaviso__accion">\n' +
-'    <button type="button" class="kt-btn"><i data-lucide="search"></i> Buscar</button>\n' +
+'  <button type="button" class="kt-btn kaviso__accion"><i data-lucide="eye"></i> Abrir visor de transacciones</button>\n' +
+'</div>' },
+    { id: "error", nombre: "Error", clase: "kui-surface--ancho",
+      html:
+'<!-- `.kaviso--error` (2026-11-09): fondo --color-rojo-50 e ícono en --color-rojo.\n' +
+'     Se emite con role="alert". Hoy ningún archivo la emite: el fallo de Importar\n' +
+'     estado de cuenta pasó a un modal el 2026-11-10; el texto es de ese flujo. -->\n' +
+'<div class="kaviso kaviso--error" role="alert">\n' +
+'  <span class="kaviso__ico"><i data-lucide="info"></i></span>\n' +
+'  <div class="kaviso__cuerpo">\n' +
+'    <b class="kaviso__titulo">No pudimos leer el archivo</b>\n' +
+'    <span>El PDF está dañado o incompleto. Vuelve a intentarlo; si el error sigue, descárgalo de nuevo desde tu banco.</span>\n' +
+'  </div>\n' +
+'</div>' },
+    { id: "ambar", nombre: "Ámbar", clase: "kui-surface--ancho",
+      html:
+'<!-- `.kaviso--ambar` (2026-11-10, pendiente de OK): aviso de ATENCIÓN.\n' +
+'     Fondo --color-amarillo-50 e ícono en --color-naranja-400; va con role="note".\n' +
+'     Es el aviso de extemporaneidad de KTEmisionRep. -->\n' +
+'<div class="kaviso kaviso--ambar" role="note">\n' +
+'  <span class="kaviso__ico"><i data-lucide="clock"></i></span>\n' +
+'  <div class="kaviso__cuerpo">\n' +
+'    <b class="kaviso__titulo">Este REP será extemporáneo</b>\n' +
+'    <span>El plazo para emitirlo venció el 05-11-2026 (día 5 del mes siguiente al pago): sale con 3 días de retraso.</span>\n' +
 '  </div>\n' +
 '</div>' }
   ],
@@ -63,8 +86,8 @@ KUI.registrar({
 '<span class="kaviso__ico"><i data-lucide="info"></i></span>' +
 '<div class="kaviso__cuerpo"><b class="kaviso__titulo">Saldos al corte</b>' +
 '<span>La información se actualiza cada 24 horas.</span></div>' +
-'<div class="kaviso__accion"><button type="button" class="kt-btn">' +
-'<i data-lucide="search"></i> Buscar</button></div>' +
+'<button type="button" class="kt-btn kaviso__accion">' +
+'<i data-lucide="search"></i> Buscar</button>' +
 '</div>',
     partes: [
       { sel: ".kaviso", tipo: "zona", lado: "izq", etiqueta: ".kaviso",
@@ -88,7 +111,13 @@ KUI.registrar({
     { nombre: "kaviso__titulo", tipo: "clase", def: "—",
       desc: "Título en 14/700. Opcional: sin él el aviso es una sola línea." },
     { nombre: "kaviso__accion", tipo: "clase", def: "—",
-      desc: "Ranura del botón opcional, al extremo derecho y centrada con el texto." },
+      desc: "Va en el propio botón opcional (<code>kt-btn kaviso__accion</code>): <code>flex: none</code> al extremo derecho, centrado con el texto. A lo más un botón primario." },
+    { nombre: "kaviso--error", tipo: "clase", def: "—",
+      desc: "Variante de error (2026-11-09): fondo <code>--color-rojo-50</code> e ícono en <code>--color-rojo</code>. Va con <code>role=\"alert\"</code>." },
+    { nombre: "kaviso--ambar", tipo: "clase", def: "—",
+      desc: "Variante de atención (2026-11-10): fondo <code>--color-amarillo-50</code> e ícono en <code>--color-naranja-400</code>. Va con <code>role=\"note\"</code>. Pendiente de OK en el prototipo." },
+    { nombre: "role", tipo: "aria", def: "—",
+      desc: "<code>\"note\"</code> en el aviso informativo y el ámbar, <code>\"status\"</code> si anuncia un proceso en curso, <code>\"alert\"</code> en el de error. La neutra (gris) es la preferida; <code>--error</code> y <code>--ambar</code> solo con su caso." },
     { nombre: "kds-info", tipo: "clase", def: "—",
       desc: "<b>Piel hermana congelada</b>: el mismo componente de Figma embebido en los steppers de drawer (INVENTARIO O-7)." },
     { nombre: "fbi-info", tipo: "clase", def: "—",

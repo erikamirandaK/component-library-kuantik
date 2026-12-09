@@ -13,7 +13,7 @@ KUI.registrar({
   estado: "aprobado",
 
   descripcion:
-    "Conmutador on/off de 48×24. El estado vive en `aria-checked`, no en una clase, " +
+    "Conmutador on/off de 48×24, o 36×20 en la variante chica. El estado vive en `aria-checked`, no en una clase, " +
     "para que el lector de pantalla y el CSS lean exactamente lo mismo.",
 
   fuentes: [
@@ -40,6 +40,24 @@ KUI.registrar({
 '  <button type="button" class="kswitch" role="switch" aria-checked="true" aria-label="Reintento automático"></button>\n' +
 '  <span>Reintento automático</span>\n' +
 '</div>' },
+    { id: "chico", nombre: "Chico (36×20)", clase: "kui-surface--fila",
+      html:
+'<!-- Medido en preprod en el switch de cada causal de Fiscal › IVA › No considerados.\n' +
+'     Opt-in: los demás consumidores siguen en 48×24. -->\n' +
+'<button type="button" class="kswitch kswitch--sm" role="switch" aria-checked="false" aria-label="Apagado"></button>\n' +
+'<button type="button" class="kswitch kswitch--sm" role="switch" aria-checked="true" aria-label="Encendido"></button>',
+      codigo: [
+        { titulo: "HTML", txt:
+'<button type="button" class="kswitch kswitch--sm" role="switch" aria-checked="true"\n' +
+'        aria-label="Considerar la causal"></button>' },
+        { titulo: "JS", txt:
+'// Desde el componente: la opción `clase` agrega el modificador\n' +
+'host.innerHTML = KTSwitch.html({\n' +
+'  on: true,\n' +
+'  label: "Considerar la causal",\n' +
+'  clase: "kswitch--sm"\n' +
+'});' }
+      ] },
     { id: "api", nombre: "Generado por JS", clase: "kui-surface--fila",
       html: '<div id="kui-sw-js"></div>',
       init: function (surface) {
@@ -82,6 +100,8 @@ KUI.registrar({
   props: [
     { nombre: "kswitch", tipo: "clase", def: "—",
       desc: "Clase base. Se aplica a un <code>&lt;button type=\"button\"&gt;</code>, no a un input." },
+    { nombre: "kswitch--sm", tipo: "clase", def: "—",
+      desc: "Variante chica: pista de 36×20, perilla de 16 a 1px del borde y recorrido de 16px (2026-11-17). Opt-in." },
     { nombre: "kswitch-fila", tipo: "clase", def: "—",
       desc: "Envoltorio para el interruptor con rótulo al lado, fuera de tabla." },
     { nombre: "role", tipo: "aria", def: "—",
@@ -95,7 +115,7 @@ KUI.registrar({
     { nombre: "KTSwitch.attach(raiz, opts)", tipo: "opción JS", def: "—",
       desc: "Delega el clic en <code>raiz</code>. <code>opts.onChange(encendido, boton)</code>. Idempotente." },
     { nombre: "KTSwitch.html(opts)", tipo: "opción JS", def: "—",
-      desc: "Devuelve el markup. <code>{ on, label, data }</code>; <code>data</code> se emite como <code>data-*</code>." },
+      desc: "Devuelve el markup. <code>{ on, label, data, clase }</code>; <code>data</code> se emite como <code>data-*</code> y <code>clase</code> agrega un modificador, p. ej. <code>\"kswitch--sm\"</code> (2026-11-17)." },
     { nombre: "KTSwitch.set(boton, on)", tipo: "opción JS", def: "—",
       desc: "Cambia el estado desde fuera sin disparar <code>onChange</code>." }
   ]

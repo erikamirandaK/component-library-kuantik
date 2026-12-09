@@ -106,6 +106,16 @@ KUI.registrar({
 '      </div>\n' +
 '    </div>\n' +
 '  </div>\n' +
+'</div>' },
+    { id: "opciones", nombre: "Tarjetas de opción 2×2", clase: "kui-surface--ancho",
+      html:
+'<!-- Átomo `km-*` de modal.css (2026-10-29). Lo reutilizan modales y drawers;\n' +
+'     hoy lo usa el selector de «Importar transacciones» (bancos-drawers.js). -->\n' +
+'<div class="km-opciones km-opciones--2x2" style="max-width:520px;width:100%">\n' +
+'  <button type="button" class="km-opcion"><span class="o-ico"><i data-lucide="file-text"></i></span><span class="o-txt"><b>Estado de cuenta</b></span></button>\n' +
+'  <button type="button" class="km-opcion"><span class="o-ico"><i data-lucide="file-spreadsheet"></i></span><span class="o-txt"><b>Plantilla</b></span></button>\n' +
+'  <button type="button" class="km-opcion"><span class="o-ico"><i data-lucide="receipt"></i></span><span class="o-txt"><b>Comprobante de pago</b></span></button>\n' +
+'  <button type="button" class="km-opcion"><span class="o-ico"><i data-lucide="square-pen"></i></span><span class="o-txt"><b>Registro manual</b></span></button>\n' +
 '</div>' }
   ],
 
@@ -148,7 +158,9 @@ KUI.registrar({
     { nombre: "apilar", tipo: "opción JS", def: "false",
       desc: "Abre sin cerrar lo anterior. <b>Un modal a la vez sigue siendo el default</b>: la pila se pide a propósito." },
     { nombre: "desnudo", tipo: "opción JS", def: "false",
-      desc: "El contenido trae su propio encabezado y cierre: se omite la × y el cuerpo va sin padding." },
+      desc: "El contenido trae su propio encabezado y cierre: se omite la × y el cuerpo va sin padding (<code>.kmodal--desnudo</code>). Lo usan los expedientes y, desde el 2026-11-09, las ventanas de REPSE." },
+    { nombre: "dialog", tipo: "opción JS", def: "false",
+      desc: "Marca el panel con <code>.kdialog</code>: 392px y texto centrado, para una confirmación con botones. <b>No es</b> <code>KTModal.dialog()</code>, que desde el 2026-10-21 es la tarjeta de acuse (ver Diálogo de confirmación)." },
     { nombre: "footRight", tipo: "opción JS", def: "false",
       desc: "Alinea la botonera a la derecha en vez de centrarla." },
     { nombre: "fab", tipo: "opción JS", def: "—",
@@ -157,8 +169,12 @@ KUI.registrar({
       desc: "Corre en cualquier cierre: ×, clic fuera o ESC." },
     { nombre: "KTModal.close()", tipo: "opción JS", def: "—",
       desc: "Cierra <b>el de arriba</b> de la pila." },
+    { nombre: "retorno de open()", tipo: "opción JS", def: "—",
+      desc: "<code>{ backdrop, panel, body, close }</code>. No hay opción <code>class</code>: una vista que necesita ajustar su modal marca <code>panel</code> después (p. ej. <code>.kmodal--repse</code>)." },
     { nombre: "close() del retorno", tipo: "opción JS", def: "—",
       desc: "Cierra <b>EL SUYO</b>, aunque alguien haya apilado otro encima." },
+    { nombre: "km-opciones--2x2", tipo: "clase", def: "—",
+      desc: "Átomo de <code>modal.css</code>: cuatro tarjetas <code>.km-opcion</code> en rejilla fija de 2×2, con sombra, sin borde y el ícono suelto en primario (2026-10-29)." },
     { nombre: "aria-modal", tipo: "aria", def: '"true"',
       desc: "Lo pone el componente junto a <code>role=\"dialog\"</code>." }
   ]

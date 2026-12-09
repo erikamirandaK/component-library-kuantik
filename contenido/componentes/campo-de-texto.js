@@ -132,6 +132,8 @@ KUI.registrar({
       desc: "Select con la misma piel; <code>min-width: 190px</code>." },
     { nombre: "kt-input--busq", tipo: "clase", def: "—",
       desc: "Campo de búsqueda de la barra de filtros (RFC, UUID, razón social): <code>width: 164px</code>. Lo escriben 32 archivos; subió de <code>home.css</code> a <code>kit.css</code> el 2026-12-09." },
+    { nombre: "kt-help--error", tipo: "clase", def: "—",
+      desc: "Mensaje bajo el campo («Ingrese un RFC válido»), 14/20 en <code>--color-rojo</code>. Lo crea <code>KTInput</code> y lo oculta con <code>[hidden]</code>, que lleva regla propia. En la Barra de filtros va en posición absoluta para no mover la fila (2026-11-04)." },
     { nombre: "is-error", tipo: "clase", def: "—",
       desc: "Estado de error: fondo <code>--color-rojo-a10</code> y, al enfocar, borde y anillo rojos." },
     { nombre: "data-clear", tipo: "data", def: "—",

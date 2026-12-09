@@ -13,8 +13,8 @@ KUI.registrar({
   estado: "aprobado",
 
   descripcion:
-    "Selector de periodo o de día, en cuatro modos. **Siembra solo el mes en curso** " +
-    "en los 41 datepickers del prototipo: ninguna vista escribe una fecha a mano.",
+    "Selector de periodo o de día, en cuatro modos. **Siembra solo el mes en curso**: " +
+    "ninguna vista escribe una fecha a mano (lo usan 58 archivos, recuento del 2026-11-06).",
 
   fuentes: [
     { tipo: "JS", ruta: "js/components/datepicker.js" },
@@ -86,7 +86,49 @@ KUI.registrar({
 '    <button type="button" class="dp__field"><span class="dp__value"></span><i data-lucide="calendar"></i></button>\n' +
 '    <div class="dp__pop" hidden></div>\n' +
 '  </div>\n' +
-'</div>' }
+'</div>' },
+    { id: "capital", nombre: "Años desde 2012 · hasta hoy", clase: "kui-surface--izq",
+      html:
+'<!-- Fiscal › Validaciones Anexo 20: años 2012 al actual (columna descendente),\n' +
+'     rejilla «Ene… Dic» y nada posterior al mes en curso. En diciembre no hay\n' +
+'     meses futuros que apagar. -->\n' +
+'<div style="height:410px">\n' +
+'  <div class="kt-campo">\n' +
+'    <label class="kt-label">Periodo a buscar</label>\n' +
+'    <div class="dp" data-dp data-mode="month" data-anio-desde="2012" data-anio-hasta="actual"\n' +
+'         data-dp-meses="capital" data-dp-hasta-hoy>\n' +
+'      <button type="button" class="dp__field"><span class="dp__value"></span><i data-lucide="calendar"></i></button>\n' +
+'      <div class="dp__pop" hidden></div>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</div>',
+      /* Abierto para que se vean la rejilla y la columna de años. */
+      init: function (surface) {
+        if (!window.KTDp) return;
+        KTDp.attach(surface);
+        var f = surface.querySelector(".dp__field");
+        if (f) f.click();
+      } },
+    { id: "abierto", nombre: "Texto mientras está abierto", clase: "kui-surface--izq",
+      html:
+'<!-- Clientes y Proveedores › REPSE › Por fecha: el campo dice «Seleccionando\n' +
+'     fecha» mientras el popover está abierto; al cerrar vuelve el periodo. -->\n' +
+'<div style="height:300px">\n' +
+'  <div class="kt-campo">\n' +
+'    <label class="kt-label">Periodo de búsqueda</label>\n' +
+'    <div class="dp" data-dp data-mode="year" data-anio-desde="2012" data-anio-hasta="actual"\n' +
+'         data-dp-abierto-texto="Seleccionando fecha">\n' +
+'      <button type="button" class="dp__field"><span class="dp__value"></span><i data-lucide="calendar"></i></button>\n' +
+'      <div class="dp__pop" hidden></div>\n' +
+'    </div>\n' +
+'  </div>\n' +
+'</div>',
+      init: function (surface) {
+        if (!window.KTDp) return;
+        KTDp.attach(surface);
+        var f = surface.querySelector(".dp__field");
+        if (f) f.click();
+      } }
   ],
 
   anatomia: {
@@ -127,6 +169,14 @@ KUI.registrar({
       desc: "Texto del campo cuando no hay día elegido." },
     { nombre: "data-year2 · data-month2", tipo: "data", def: "—",
       desc: "Modo rango: el FIN del tramo. El inicio vive en <code>data-year</code>/<code>data-month</code>." },
+    { nombre: "data-anio-desde · data-anio-hasta", tipo: "data", def: "4 años atrás + el siguiente",
+      desc: 'Rango de años propio; <code>"actual"</code> (u omitido) es el año en curso. Con él, la rejilla anual va ascendente y la <b>columna del modo mensual, descendente</b>. Listas negras y REPSE usan 2012–año en curso.' },
+    { nombre: "data-dp-meses", tipo: "data", def: "—",
+      desc: '<code>"capital"</code>: la rejilla dice «Ene… Dic»; el campo y el encabezado siguen en mayúsculas («NOV 2026»).' },
+    { nombre: "data-dp-hasta-hoy", tipo: "data", def: "—",
+      desc: "Meses y años posteriores al mes en curso salen <code>disabled</code> (gris <code>--color-gris-disabled</code>, cursor bloqueado). Volver al año en curso con un mes futuro elegido lo regresa al mes en curso." },
+    { nombre: "data-dp-abierto-texto", tipo: "data", def: "—",
+      desc: "Texto del campo mientras el popover está abierto (<code>.dp__value--abierto</code>, gris); al cerrar, con o sin elección, vuelve el periodo." },
     { nombre: "KTDp.attach(root)", tipo: "opción JS", def: "—",
       desc: "Inicializa todos los <code>[data-dp]</code> del subárbol." },
     { nombre: "KTDp.setMode(dp, mode)", tipo: "opción JS", def: "—",
@@ -138,6 +188,8 @@ KUI.registrar({
     { nombre: "dp-cell.is-selected", tipo: "clase", def: "—",
       desc: "Celda elegida: relleno <code>--color-primary-100</code>." },
     { nombre: "dp-cell.is-rango", tipo: "clase", def: "—",
-      desc: "Meses INTERMEDIOS del tramo, con el fondo claro del acento." }
+      desc: "Meses INTERMEDIOS del tramo, con el fondo claro del acento." },
+    { nombre: "clic fuera", tipo: "evento", def: "—",
+      desc: "Cierra sin emitir cambio. «Fuera» se decide con <code>e.composedPath()</code> (2026-11-11): cambiar de mes o de año re-pinta el popover y ya no lo cierra. Por eso funciona también dentro de este preview." }
   ]
 });

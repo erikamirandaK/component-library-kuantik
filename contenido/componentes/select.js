@@ -12,8 +12,8 @@ KUI.registrar({
   estado: "aprobado",
 
   descripcion:
-    "Lista desplegable del kit de filtros. Comparte piel con `.kt-input` y usa " +
-    "el `<select>` nativo: el desplegable lo pinta el sistema operativo, no la plataforma.",
+    "Lista desplegable del kit de filtros. Comparte piel con `.kt-input` y lleva chevron propio, " +
+    "pero sigue siendo el `<select>` nativo: la lista abierta la pinta el sistema operativo, no la plataforma.",
 
   fuentes: [
     { tipo: "CSS", ruta: "css/components/kit.css" },
@@ -65,14 +65,14 @@ KUI.registrar({
         desc: "Etiqueta 14/400, 4px por encima del control" },
       { sel: ".kt-select", tipo: "zona", lado: "izq", etiqueta: ".kt-select",
         desc: "Alto 30px, radio --radius-md, min-width 190px" },
-      { sel: ".kt-select", tipo: "punto", lado: "der", ancla: "fin", etiqueta: "flecha nativa",
-        desc: "La dibuja el navegador: no se estiliza" }
+      { sel: ".kt-select", tipo: "punto", lado: "der", ancla: "fin", dx: -20, etiqueta: "chevron propio",
+        desc: "SVG de 16px a 12px del borde; padding derecho de 36px para el rótulo" }
     ]
   },
 
   props: [
     { nombre: "kt-select", tipo: "clase", def: "—",
-      desc: "Clase base. Misma piel que <code>.kt-input</code>, con <code>min-width: 190px</code>." },
+      desc: "Clase base. Misma piel que <code>.kt-input</code>, con <code>min-width: 190px</code> y texto de 14px. Desde el 2026-10-21 trae <b>chevron propio</b>: <code>appearance: none</code> oculta la flecha nativa y un SVG de 16px en <code>background-image</code> se dibuja a <code>--space-3</code> del borde, con 36px de padding derecho." },
     { nombre: "kt-label", tipo: "clase", def: "—",
       desc: "Etiqueta del campo; <code>&lt;b&gt;</code> dentro pinta el asterisco de obligatorio." },
     { nombre: "kt-campo", tipo: "clase", def: "—",

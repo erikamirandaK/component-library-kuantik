@@ -50,6 +50,34 @@ KUI.registrar({
 '    Número y fecha de oficio global de contribuyentes que desvirtuaron SAT\n' +
 '  </div>\n' +
 '</div>' },
+    { id: "lineas", nombre: "Varias partes", clase: "kui-surface--ancho",
+      html:
+'<!-- `data-tip-lineas` (2026-11-30): un renglón por parte, «Rótulo: texto».\n' +
+'     tooltip.js arma cada parte con nodos y textContent; aquí se pinta fijo. -->\n' +
+'<div style="position:relative;height:230px">\n' +
+'  <div class="ktip ktip--lineas visible" style="position:absolute;left:50%;top:8px;transform:translateX(-50%)">\n' +
+'    <span class="ktip__parte"><b class="ktip__rot">Objetivo</b>Confirmar que el XML se puede leer y cumple el esquema del SAT.</span>\n' +
+'    <span class="ktip__parte"><b class="ktip__rot">Descripción</b>Revisa que el XML esté bien formado, cumpla el XSD del CFDI 4.0, tenga un UUID válido y permita reconstruir la cadena original.</span>\n' +
+'    <span class="ktip__parte"><b class="ktip__rot">Campos que valida</b>XML, versión del esquema, complementos, UUID</span>\n' +
+'  </div>\n' +
+'</div>',
+      codigo: [
+        { titulo: "HTML", txt:
+'<!-- El consumidor solo marca el ⓘ; el salto de línea separa las partes.\n' +
+'     En HTML literal se escribe como &#10; dentro del atributo. -->\n' +
+'<i class="hz-info" data-lucide="info" data-tip-always data-tip-lineas\n' +
+'   data-tip="Objetivo: Confirmar que el XML se puede leer y cumple el esquema del SAT.&#10;Descripción: Revisa que el XML esté bien formado…&#10;Campos que valida: XML, versión del esquema, complementos, UUID"></i>' },
+        { titulo: "JS", txt:
+'// Así lo arma Validaciones CFDI: una parte por renglón, «Rótulo: texto»\n' +
+'var tip = [\n' +
+'  ["Objetivo", sub.obj],\n' +
+'  ["Descripción", sub.desc],\n' +
+'  ["Campos que valida", sub.campos]\n' +
+'].map(function (p) { return p[0] + ": " + p[1]; }).join("\\n");\n' +
+'\n' +
+'html += \'<i class="hz-info" data-lucide="info" data-tip="\' + KT.util.esc(tip) +\n' +
+'        \'" data-tip-always data-tip-lineas></i>\';' }
+      ] },
     { id: "markup", nombre: "Cómo se declara", clase: "kui-surface--fila",
       html:
 '<!-- El consumidor NO escribe el globo: solo marca el elemento. -->\n' +
@@ -86,6 +114,12 @@ KUI.registrar({
       desc: "Texto del globo. <b>Solo aparece si el contenido está recortado</b>, horizontal o por line-clamp." },
     { nombre: "data-tip-always", tipo: "data", def: "—",
       desc: "Fuerza el globo aunque no haya recorte. Es el modo de íconos y controles gráficos." },
+    { nombre: "data-tip-lineas", tipo: "data", def: "—",
+      desc: "Varias partes (2026-11-30): <code>data-tip</code> trae una por renglón, «Rótulo: texto», y el globo pinta cada una como bloque con el rótulo en negrita. Sigue siendo texto plano con tope de 350px: sirve para dos o tres partes cortas, no para un popover." },
+    { nombre: "ktip--lineas · ktip__parte · ktip__rot", tipo: "clase", def: "—",
+      desc: "Las pone el script con <code>data-tip-lineas</code>: columna con <code>gap --space-2</code>, padding <code>--space-2 / --space-3</code> y texto a la izquierda; cada parte es un bloque y su rótulo va en <code>--font-bold</code>." },
+    { nombre: "teclado", tipo: "evento", def: "—",
+      desc: "Abre también con el foco (<code>focusin</code> sobre un elemento con <code>:focus-visible</code>, para que el clic de ratón no lo deje pegado) y cierra con <code>Escape</code>, <code>focusout</code>, <code>mouseout</code> y cualquier clic." },
     { nombre: "ktip", tipo: "clase", def: "—",
       desc: "El globo. Existe <b>una sola vez</b> en el documento; <code>tooltip.js</code> lo crea y lo reposiciona." },
     { nombre: "ktip.visible", tipo: "clase", def: "—",
