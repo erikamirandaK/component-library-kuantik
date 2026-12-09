@@ -96,6 +96,9 @@ component-library-kuantik/
 
 **Tres pasos. Nunca se toca la estructura de la página.**
 
+**Rama:** todo cambio entra a `dev` con commit y push directos, sin PR; `main` solo recibe lo que
+Erika aprueba, igual que en el prototipo (decisión del 2026-12-09).
+
 ### 1 · Crear `contenido/componentes/<slug>.js`
 
 ```js

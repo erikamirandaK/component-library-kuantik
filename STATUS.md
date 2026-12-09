@@ -29,7 +29,8 @@ El prototipo pasó a componente cinco patrones repetidos en tres o más archivos
 | **Al día:** Tarjeta (indicador `vgd-kpi` completo, tarjeta con cabecera `.cbi-kpi`) · Campo de texto (`.kt-input--busq`) · Diálogo de confirmación (`KTModal.descarga`) | sus archivos en `contenido/componentes/` |
 | Versión, orden y changelog | `manifiesto.js` (1.1.0 · 2026-12-09) · `CHANGELOG.md` · `INVENTARIO.md` § 3, 4.1, 6 y 7 |
 
-Todo lo que entra está **⏳ pendiente de OK R-0** en el prototipo (sus fichas lo marcan); cuando Erika lo
+**Rama:** desde el 2026-12-09 la librería se trabaja en `dev` (esta versión quedó ahí; `main` solo recibe lo que
+Erika aprueba). Todo lo que entra está **⏳ pendiente de OK R-0** en el prototipo (sus fichas lo marcan); cuando Erika lo
 apruebe, basta cambiar `estado` en cada archivo. Verificado en navegador: las 27 fichas montan sin errores de
 consola y las variantes nuevas renderizan con el CSS del repositorio.
 
