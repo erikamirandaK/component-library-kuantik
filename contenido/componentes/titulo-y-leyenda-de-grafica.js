@@ -3,7 +3,9 @@
    Fuente: css/components/grafica.css · Ficha: js/components/fichas/grafica.md
    Nació en la auditoría de patrones del 2026-12-09: las reglas subieron de
    css/views/home.css sin cambios (14 archivos de cinco módulos las escriben).
-   La gráfica en sí es Chart.js por KT.util.mkChart; aquí solo su marco.
+   Ronda 2 (`a5fb1cc`): las siete leyendas y los tres títulos locales del
+   prototipo pasaron a esta pieza; nacen `--arriba`, el ícono de 14 px y el
+   `flex-wrap`. La gráfica en sí es Chart.js por KT.util.mkChart; aquí solo su marco.
    ============================================================================ */
 "use strict";
 
@@ -11,7 +13,7 @@ KUI.registrar({
   slug: "titulo-y-leyenda-de-grafica",
   nombre: "Título y leyenda de gráfica",
   categoria: "datos",
-  alias: ["grafica", "chart", "leyenda", "legend", "dot", "ws-chart"],
+  alias: ["grafica", "chart", "leyenda", "legend", "dot", "ws-chart", "arriba"],
   estado: "aprobado",
 
   descripcion:
@@ -56,6 +58,26 @@ KUI.registrar({
 '<div class="ws-chart-leyenda">\n' +
 '  <span><span class="dot" style="background: var(--accent)"></span> Flujo</span>\n' +
 '  <span><span class="dot" style="background: var(--color-gris-suave)"></span> Promedio</span>\n' +
+'</div>' },
+    { id: "arriba", nombre: "Leyenda arriba", clase: "kui-surface--ancho",
+      html:
+'<!-- La leyenda que va ANTES de la gráfica o de la tabla que explica (Tablero, Data Hub › SAT,\n' +
+'     Buzón › Metadata): sin margen arriba y --space-2 abajo. -->\n' +
+'<div class="ws-chart-leyenda ws-chart-leyenda--arriba">\n' +
+'  <span><span class="dot" style="background: var(--color-verde)"></span> Vigentes</span>\n' +
+'  <span><span class="dot" style="background: var(--color-rojo)"></span> Canceladas</span>\n' +
+'  <span><span class="dot" style="background: var(--color-gris-suave)"></span> Sin estatus</span>\n' +
+'</div>\n' +
+'<div style="height:120px"><canvas></canvas></div>' },
+    { id: "iconos", nombre: "Leyenda de íconos", clase: "kui-surface--ancho",
+      html:
+'<!-- Cuando lo que se explica es un ícono (la flecha de variación, el ojo, el nodo del calendario):\n' +
+'     el ícono Lucide mide 14 y su color va en línea, siempre un token. Larga, baja de línea (flex-wrap). -->\n' +
+'<div style="height:120px"><canvas></canvas></div>\n' +
+'<div class="ws-chart-leyenda">\n' +
+'  <span><i data-lucide="arrow-up-right" style="color: var(--color-verde)"></i> Sube frente al mes anterior</span>\n' +
+'  <span><i data-lucide="arrow-down-right" style="color: var(--color-rojo)"></i> Baja frente al mes anterior</span>\n' +
+'  <span><i data-lucide="eye" style="color: var(--color-gris-suave)"></i> Sin comparación</span>\n' +
 '</div>' }
   ],
 
@@ -87,6 +109,10 @@ KUI.registrar({
       desc: "Leyenda en flex centrado con <code>gap: --space-4</code>, <code>--text-xxs</code> en <code>--color-texto</code>. Cada entrada es un <code>&lt;span&gt;</code> en flex." },
     { nombre: "dot", tipo: "clase", def: "—",
       desc: "Punto de 9×9px con radio 2px dentro de cada entrada; su <code>background</code> es el color de la serie, un token del catálogo de gráficas." },
+    { nombre: "ws-chart-leyenda--arriba", tipo: "clase", def: "—",
+      desc: "La leyenda que va antes de la gráfica o de la tabla que explica: sin margen superior y <code>--space-2</code> abajo (ronda 2, 2026-12-09)." },
+    { nombre: "ws-chart-leyenda .lucide", tipo: "clase", def: "14px",
+      desc: "Un ícono Lucide dentro de una entrada mide 14 × 14 y no se encoge; su color va en línea con un token, igual que el fondo del punto." },
     { nombre: "KT.util.bindLegend(leyenda, chart)", tipo: "opción JS", def: "—",
       desc: "Conecta cada <code>&lt;span&gt;</code> con la serie del mismo índice: el clic la enciende y la apaga (<code>LINEAMIENTOS.md</code> § 7)." }
   ]

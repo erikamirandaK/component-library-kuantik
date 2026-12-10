@@ -3,6 +3,9 @@
    Fuente: css/components/franjas.css · Ficha: js/components/fichas/franjas.md
    Nació en la auditoría de patrones del 2026-12-09: las reglas subieron de
    css/views/fiscal.css sin cambios (31 archivos de cinco módulos las escriben).
+   Ronda 2 (2026-12-09, `dc469d7`): los 11 consumidores de `.kex-strip` (los tres
+   expedientes, el gestor, el grafo, el buscador, el buzón, pick-rfc y los tres
+   perfiles) pasaron a esta pieza; `.kex-strip` ya no existe.
    ============================================================================ */
 "use strict";
 

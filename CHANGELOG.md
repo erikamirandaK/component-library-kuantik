@@ -10,7 +10,32 @@ Formato: Keep a Changelog · Versionado: SemVer
 > Criterio: **MAJOR** cuando cambia la estructura de la biblioteca o se elimina un componente ·
 > **MINOR** al agregar componentes o secciones · **PATCH** al corregir textos, props o previews.
 
-## [1.2.0] - 2026-12-09
+## [1.3.0] - 2026-12-09
+
+Ronda 2 de la auditoría de patrones del prototipo (`js/components/fichas/AUDITORIA_PATRONES.md` § 7, commits
+`64e8e21`…`8320eb8` en `dev`): Erika pidió atender todas las observaciones de las dos auditorías. Tres componentes
+nuevos y las variantes que nacieron en la ronda. La biblioteca pasa de 35 a **38 componentes** y de 176 a **190 variantes**.
+
+### Agregado
+
+- **Título de sección** (`titulo-de-seccion`, Datos): `.fp-titulo` · `--centrado` · `--nivel`, de `css/components/titulo.css`
+  (`c181a52`). Tres variantes (base, centrado, rótulo de nivel con ⓘ) y 4 props.
+- **Matriz árbol × meses** (`matriz-arbol-por-meses`, Datos): `KTMatrizMeses.mount` · `.erp-grid`, la estructura E5
+  (`cbb5880`). Cinco variantes montadas con la API real (Data Hub › ERP, con un mes desplegado, con casillas, grupos
+  colapsables con botón del stepper, sin meses) y 12 props. Los datos de muestra son inventados.
+- **Enviar a** (`enviar-a`, Formulario): `KTEnviarA.mount` · `.kea-alta` · `.kea-vacio`, el paso «Seleccionar
+  destinatarios» de los drawers de compartir (`03f733e`). Cuatro variantes montadas con la API real (sin destinatarios, con
+  destinatarios y vigencia, enviar sin destinatarios, sin mensaje) y 10 props. Las capas de vigencia personalizada y de
+  otro RFC se abren en `document`, fuera del shadow root (ver Capa apilada).
+
+### Cambiado
+
+- **Título y leyenda de gráfica**: variantes «Leyenda arriba» (`.ws-chart-leyenda--arriba`) y «Leyenda de íconos» (ícono
+  Lucide de 14px) y sus dos props (`a5fb1cc`: las siete leyendas y los tres títulos locales del prototipo pasaron a la pieza).
+- **Franjas de resultados**: nota de origen; los 11 consumidores de `.kex-strip` ya la usan (`dc469d7`).
+- **Zona de arrastre**: toda su piel vive en `modal.css` (`.km-drop.is-over` subió de `drawer.css`, `8320eb8`).
+- `manifiesto.js` 1.3.0 · `index.html` · `INVENTARIO.md` § 3 (filas 36 a 38, 27 y 30), 3.1, 4.1, 4.3, 5 (O-41 a O-43) y 7 · `STATUS.md`.
+
 
 Sincronización con lo que el prototipo sumó en `dev` desde la 1.0.0 (2026-10-14): ocho componentes que nacieron en
 noviembre y nunca entraron a la biblioteca, y las variantes nuevas de los existentes. Se leyó `dev` en `dd34950`

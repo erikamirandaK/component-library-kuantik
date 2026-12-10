@@ -1,7 +1,8 @@
 /* ============================================================================
    ZONA DE ARRASTRE — `.km-drop` · KTDropzone
    Fuentes: js/components/dropzone.js (sin CSS propio) ·
-            piel `.km-drop` en css/components/modal.css + `.is-over` en drawer.css
+            piel `.km-drop` entera en css/components/modal.css (`.is-over` vivió en
+            drawer.css hasta el 2026-12-09, ronda 2 de la auditoría de patrones)
    Ficha: js/components/fichas/dropzone.md
    Nació el 2026-10-29 (Bancos › Importar transacciones, paridad con preprod).
    ============================================================================ */
@@ -43,11 +44,10 @@
     fuentes: [
       { tipo: "JS", ruta: "js/components/dropzone.js" },
       { tipo: "CSS", ruta: "css/components/modal.css" },
-      { tipo: "CSS", ruta: "css/components/drawer.css" },
       { tipo: "Ficha", ruta: "js/components/fichas/dropzone.md" }
     ],
     assets: {
-      css: ["css/base.css", "css/components/modal.css", "css/components/drawer.css"],
+      css: ["css/base.css", "css/components/modal.css"],
       js: ["js/core/icons.js", "js/core/util.js", "js/components/dropzone.js"]
     },
     modulo: "datahub",
@@ -168,7 +168,7 @@
       { nombre: "km-drop.is-ok", tipo: "clase", def: "—",
         desc: "Con archivo válido: borde e ícono en <code>--color-verde</code>, nombre y tamaño del archivo." },
       { nombre: "km-drop.is-over", tipo: "clase", def: "—",
-        desc: "Mientras se arrastra encima: borde en <code>--accent</code> y fondo <code>--color-superficie-50</code> (en <code>drawer.css</code>)." },
+        desc: "Mientras se arrastra encima: borde en <code>--accent</code> y fondo <code>--color-superficie-50</code>; misma piel que el hover, en <code>modal.css</code> desde el 2026-12-09." },
       { nombre: "role · tabindex", tipo: "aria", def: '"button" · "0"',
         desc: "La zona es un botón: <code>Enter</code> o <code>Espacio</code> abren el selector de archivos." }
     ]

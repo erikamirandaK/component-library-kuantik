@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-12-09 · **Versión:** v1.2.0 · **35 de 35 componentes**
+**Actualizado:** 2026-12-09 · **Versión:** v1.3.0 · **38 de 38 componentes**
 
 ## Avance
 
@@ -16,6 +16,7 @@
 | 5 · 22 componentes restantes | ✅ **Completos** |
 | 1.1.0 / 1.1.1 · auditoría de patrones del prototipo | ✅ 27 componentes · OK R-0 de Erika |
 | 1.2.0 · componentes de noviembre y variantes al día | ✅ 35 componentes · 176 variantes |
+| 1.3.0 · ronda 2 de la auditoría de patrones | ✅ 38 componentes · 190 variantes |
 
 La 1.0.0 se mantiene mientras se arma: lo que cambie durante el armado se refleja en su entrada
 del changelog, no abre versión nueva. El versionado por incrementos empieza en la 1.0.1.
@@ -59,6 +60,25 @@ contadores por categoría (2 · 14 · 7 · 3 · 5 · 4).
 
 **Lo que no entró:** `.vgd-kpi__cols` (Tarjeta) y el resto del trabajo sin commit de otra sesión en el prototipo;
 `KTVigencia`, `KTPickRFC` y las demás funcionalidades compuestas, que siguen fuera por decisión (`INVENTARIO.md` § 4.4).
+
+## 1.3.0 · 2026-12-09 · ronda 2 de la auditoría de patrones
+
+Pedido de Erika en el prototipo: atender todas las observaciones de `AUDITORIA_PATRONES.md` y `AUDITORIA_COMPONENTES.md`
+(nueve commits en `dev`, `64e8e21`…`8320eb8`; registro en `AUDITORIA_PATRONES.md` § 7). Aquí, lo que nació o cambió:
+
+| Qué | Dónde |
+|---|---|
+| **Nuevos (aprobados):** Título de sección · Matriz árbol × meses (Datos) · Enviar a (Formulario) | `contenido/componentes/titulo-de-seccion.js` · `matriz-arbol-por-meses.js` · `enviar-a.js` |
+| **Al día:** Título y leyenda de gráfica (`--arriba`, leyenda de íconos) · Franjas de resultados (nota de origen) · Zona de arrastre (toda la piel en `modal.css`) | sus archivos en `contenido/componentes/` |
+| Versión, orden y documentos | `manifiesto.js` (1.3.0 · 2026-12-09) · `index.html` · `CHANGELOG.md` · `INVENTARIO.md` § 3, 3.1, 4.1, 4.3, 5 (O-41 a O-43) y 7 |
+
+**Verificado en navegador** (Chromium headless, 1440px): las cuatro fichas tocadas montan sin errores de consola ni 404, sus
+16 variantes renderizan con la API real (la matriz con `KTTabla` y su desplegable; Enviar a con destinatarios, vigencia y
+validación) y la anatomía resuelve con geometría; el listado monta las 38 miniaturas con los contadores por categoría
+(2 · 15 · 9 · 3 · 5 · 4).
+
+**Límites conocidos:** las dos capas de Enviar a (vigencia personalizada y otro RFC) se abren en `document`, fuera del
+shadow root, y ahí se ven sin piel (O-43); los datos de la matriz y el directorio de Enviar a son de muestra.
 
 ## Gate abierto
 
