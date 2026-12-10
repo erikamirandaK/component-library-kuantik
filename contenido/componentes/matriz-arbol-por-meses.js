@@ -1,6 +1,7 @@
 /* ============================================================================
    MATRIZ ÁRBOL × MESES — `KTMatrizMeses` · `.erp-grid` · `.erp-tree` · `.erp-stepper`
    Fuentes: js/components/matriz-meses.js · css/components/matriz-meses.css
+   API `montar` desde el 2026-12-09 (`27d5cd0`; `mount` hasta el cierre de la ronda 2).
    Ficha: js/components/fichas/matriz-meses.md · Estructura base E5 (PLAN.md § 3.1)
    Nació en la ronda 2 de la auditoría de patrones (2026-12-09, `cbb5880`): la
    composición que Data Hub › ERP, Fiscal › Conciliaciones, Link › Conciliación
@@ -55,7 +56,7 @@
     }).observe(surface, { childList: true, subtree: true });
   }
 
-  /* `cfg(salida)` arma las opciones del mount con una función que escribe bajo el componente. */
+  /* `cfg(salida)` arma las opciones de montar con una función que escribe bajo el componente. */
   function montar(cfg, despues) {
     return function (surface, ctx) {
       if (!window.KTMatrizMeses) return;
@@ -63,7 +64,7 @@
       var host = surface.querySelector("[data-kmm-host]");
       var out = surface.querySelector("[data-kmm-salida]");
       function salida(t) { if (out) { out.hidden = false; out.textContent = t; } }
-      var api = KTMatrizMeses.mount(host, cfg(salida));
+      var api = KTMatrizMeses.montar(host, cfg(salida));
       if (despues) despues(api, host);
       KUIPreview.iconos(ctx && ctx.shadow ? ctx.shadow : surface);
     };
@@ -210,7 +211,7 @@
         codigo: [
           { titulo: "HTML", txt: '<div id="erp-matriz"></div>' },
           { titulo: "JS", txt:
-'KTMatrizMeses.mount(root.querySelector("#erp-matriz"), {\n' +
+'KTMatrizMeses.montar(root.querySelector("#erp-matriz"), {\n' +
 '  modulo: "datahub",\n' +
 '  arbol: {\n' +
 '    buscar: { id: "erp-buscar-proy", placeholder: "Buscar proyecto" },\n' +
@@ -241,7 +242,7 @@
       { id: "casillas", nombre: "Con casillas (Link › Conciliación SAT)", clase: "kui-surface--ancho", html: HOST,
         init: montar(LINK),
         codigo: [{ titulo: "JS", txt:
-'KTMatrizMeses.mount(root.querySelector("#cls-matriz"), {\n' +
+'KTMatrizMeses.montar(root.querySelector("#cls-matriz"), {\n' +
 '  modulo: "clientes",\n' +
 '  arbol: {\n' +
 '    buscar: { placeholder: "Buscar proyecto" },\n' +
@@ -297,7 +298,7 @@
     },
 
     props: [
-      { nombre: "KTMatrizMeses.mount(host, opts)", tipo: "opción JS", def: "—",
+      { nombre: "KTMatrizMeses.montar(host, opts)", tipo: "opción JS", def: "—",
         desc: "Monta la rejilla en <code>host</code> y devuelve <code>{ root, tabla, grupos, pintaArbol(), activo() }</code>." },
       { nombre: "modulo", tipo: "opción JS", def: "body[data-module]",
         desc: "Color de la KTTabla." },

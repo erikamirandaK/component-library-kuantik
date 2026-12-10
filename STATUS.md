@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-12-09 · **Versión:** v1.3.0 · **38 de 38 componentes**
+**Actualizado:** 2026-12-09 · **Versión:** v1.4.0 · **39 de 39 componentes**
 
 ## Avance
 
@@ -17,6 +17,7 @@
 | 1.1.0 / 1.1.1 · auditoría de patrones del prototipo | ✅ 27 componentes · OK R-0 de Erika |
 | 1.2.0 · componentes de noviembre y variantes al día | ✅ 35 componentes · 176 variantes |
 | 1.3.0 · ronda 2 de la auditoría de patrones | ✅ 38 componentes · 190 variantes |
+| 1.4.0 · cierre de la ronda 2 (pendientes de § 7.1) | ✅ 39 componentes · 193 variantes |
 
 La 1.0.0 se mantiene mientras se arma: lo que cambie durante el armado se refleja en su entrada
 del changelog, no abre versión nueva. El versionado por incrementos empieza en la 1.0.1.
@@ -79,6 +80,25 @@ validación) y la anatomía resuelve con geometría; el listado monta las 38 min
 
 **Límites conocidos:** las dos capas de Enviar a (vigencia personalizada y otro RFC) se abren en `document`, fuera del
 shadow root, y ahí se ven sin piel (O-43); los datos de la matriz y el directorio de Enviar a son de muestra.
+
+## 1.4.0 · 2026-12-09 · cierre de la ronda 2
+
+Pedido de Erika en el prototipo: atender todas las observaciones que quedaban en `AUDITORIA_PATRONES.md` (§ 7.1; cierre en
+§ 7.2, cuatro commits en `dev`, `27d5cd0`…`e1b1680`). Aquí, lo que nació o cambió:
+
+| Qué | Dónde |
+|---|---|
+| **Nuevo (aprobado):** Lista de filas-card (Datos) | `contenido/componentes/lista-de-filas-card.js` |
+| **Al día:** Matriz árbol × meses y Enviar a (`montar`) · Enviar a carga `lista-filas.css` | sus archivos en `contenido/componentes/` |
+| Versión, orden y documentos | `manifiesto.js` (1.4.0 · 2026-12-09) · `index.html` · `CHANGELOG.md` · `INVENTARIO.md` § 3, 3.1, 4.1, 4.3, 5 (O-41 y O-42 resueltas) y 7 |
+
+**Verificado en navegador** (Chromium headless, 1440px): las tres fichas tocadas (Lista de filas-card, Enviar a, Matriz árbol × meses) montan sin
+errores de consola ni 404, sus 12 variantes renderizan (la lista con el CSS del repositorio y los íconos resueltos; Enviar a y la
+matriz con la API `montar`), la anatomía resuelve con geometría en las 7 + 8 + 9 partes y el listado monta las 39 miniaturas con
+los contadores por categoría (2 · 15 · 10 · 3 · 5 · 4).
+
+**Límite conocido:** las variantes de la lista son markup estático con un `init` mínimo (la casilla enciende `.is-on`, «Quitar» retira
+la fila); el comportamiento real es del consumidor (`KTPerfilCumplimiento`, `KTEnviarA`).
 
 ## Gate abierto
 
@@ -152,7 +172,7 @@ Lo que conviene revisar antes de dar por cerrada la 1.0.0:
 ## Pendientes registrados
 
 - **9 descripciones de uso** por validar — `INVENTARIO.md` §6.
-- **40 observaciones** sobre el repositorio — `INVENTARIO.md` §5 (O-23 a O-40 son de la 1.2.0). No se
+- **43 observaciones** sobre el repositorio — `INVENTARIO.md` §5 (O-23 a O-40 son de la 1.2.0; O-41 a O-43, de la 1.3.0; O-41 y O-42 las resolvió el prototipo el 2026-12-09). No se
   corrigen aquí; son insumo para el proyecto. Dos (O-1 y O-2) ya las resolvió la actualización de `DESIGN.md`.
 - **3 componentes ⏳ pendientes de OK R-0** en el prototipo: Pegar listado, Selector de ítems y Calendario de
   sustituciones. Al aprobarse, se cambia `estado` en su archivo y su fila en `INVENTARIO.md` §3.

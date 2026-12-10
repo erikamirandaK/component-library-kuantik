@@ -166,8 +166,9 @@ Leyenda de estado (de `fichas/INDEX.md`): ✅ aprobado · ⏳ pendiente de valid
 | 34 | **Puntos de carga** | `.kcargando` / `.kcargando__punto` · `KTCargando.puntos(etiqueta?)` | `css/components/cargando.css` · `js/components/cargando.js` | sola · en tarjeta KPI (`.fp-kpi`) · en franja (`.fp-strip`) · puntos de 8px, caja del alto `--leading-xl` | secuencia de 1.2 s · quietos al 60 % con `prefers-reduced-motion` · `role="status"` | `cargando.md` ✅ |
 | 35 | **Estado de proceso** | `.kpe` · `KTProcesoEstado.montar / cargaLottie / ilustracionHTML` | `js/components/proceso-estado.js` + `css/components/proceso-estado.css` | placeholder (documento 150×190) · `ilustracion: { video, fondo: "blanco" }` 200×200 · `{ lottie, segmentos, final, nativa }` · `compacta` (`.kpe--compacta`, 120px) · `onCancelar` | `.kpe__paso.is-hecho` / `.is-actual` / `.is-error` · `.kpe__bar.is-error` · `progressbar` + región viva | `proceso-estado.md` ✅ (O-28) |
 | 36 | **Título de sección** | `.fp-titulo` · `--centrado` · `--nivel` | `css/components/titulo.css` (2026-12-09; antes `css/views/fiscal.css` y `home.css`) | base (16px negrita) · centrado · rótulo de nivel (12px, versalitas) · ⓘ `.hz-info` de 13px | — | `titulo.md` ✅ |
-| 37 | **Matriz árbol × meses** | `.erp-grid` · `KTMatrizMeses.mount` | `js/components/matriz-meses.js` + `matriz-meses.css` (+ `KTTabla`, `chip.css`, `card.css`) | árbol con buscador, grupos fijos o colapsables (`icono`), ítems con engrane y acción · stepper con botón · columnas estándar o propias (`cargaHTML`, `estadoHTML`, `barraHTML`) · `checkbox` · panel Archivos \| Reportes o `expandible` · `entre` · `extra` | `.t-item.is-active` · `.t-grupo--btn[aria-expanded]` · `.erp-paso.tiene` · `.erp-carga.vacia` · vacío de KTTabla | `matriz-meses.md` ✅ |
-| 38 | **Enviar a** | `KTEnviarA.mount` · `.kea-alta` · `.kea-vacio` | `js/components/enviar-a.js` + `enviar-a.css` (+ `docs.css`, `drawer.css`, `expediente.css`, `perfil-cumplimiento.css`) | aviso opcional (objeto o función) · alta por correo con sugerencias del directorio · «Compartir con otro RFC» (`KTPickRFC`) · vigencia por renglón (`KTVigencia`) · mensaje opcional (`mensaje: false`) · botón y cancelar configurables | vacío `.kea-vacio` · error `[data-kea-err]` · capas de vigencia personalizada y de RFC | `enviar-a.md` ✅ |
+| 37 | **Matriz árbol × meses** | `.erp-grid` · `KTMatrizMeses.montar` (`mount` hasta `27d5cd0`) | `js/components/matriz-meses.js` + `matriz-meses.css` (+ `KTTabla`, `chip.css`, `card.css`) | árbol con buscador, grupos fijos o colapsables (`icono`), ítems con engrane y acción · stepper con botón · columnas estándar o propias (`cargaHTML`, `estadoHTML`, `barraHTML`) · `checkbox` · panel Archivos \| Reportes o `expandible` · `entre` · `extra` | `.t-item.is-active` · `.t-grupo--btn[aria-expanded]` · `.erp-paso.tiene` · `.erp-carga.vacia` · vacío de KTTabla | `matriz-meses.md` ✅ |
+| 38 | **Enviar a** | `KTEnviarA.montar` (`mount` hasta `27d5cd0`) · `.kea-alta` · `.kea-vacio` | `js/components/enviar-a.js` + `enviar-a.css` (+ `docs.css`, `drawer.css`, `expediente.css`, `lista-filas.css`) | aviso opcional (objeto o función) · alta por correo con sugerencias del directorio · «Compartir con otro RFC» (`KTPickRFC`) · vigencia por renglón (`KTVigencia`) · mensaje opcional (`mensaje: false`) · botón y cancelar configurables | vacío `.kea-vacio` · error `[data-kea-err]` · capas de vigencia personalizada y de RFC | `enviar-a.md` ✅ |
+| 39 | **Lista de filas-card** | `.kpc-tabla` · `.kpc-fila` · `.is-on` · `.is-pendiente` | `css/components/lista-filas.css` (2026-12-09, `1d0ffaa`; antes dentro de `perfil-cumplimiento.css`; + `checkbox.css`, `kit.css`, `expediente.css`) | documentos del paso ① (`label`, la fila entera es la casilla) · destinatarios con vigencia (`div`, `.cvig` + `.cq`) · categorías con conteo (`.cdocs`, columna del consumidor) · ícono en caja o suelto (`--plano`) | `.is-on` (borde primario) · `.is-pendiente` (ícono apagado) · `label:hover` · `.cvig .kt-select:disabled` · scroll propio de `.kpc-tabla__filas` (tope 264px) | `lista-filas.md` ✅ |
 
 ### 3.1 Dependencias entre componentes
 
@@ -189,9 +190,12 @@ Diálogo de confirmación ─► Modal (`.kdialog`) · piel `.kdoc-res` de `docs
 
 Desde la 1.3.0:
 Matriz árbol × meses ─► Tabla · Chip (carga y estado) · Tarjeta (árbol y stepper) · Diálogo (`descarga` sin `onAccion`)
-Enviar a ─► Capa apilada (vigencia personalizada, otro RFC) · Selector de fecha · Botón · piel de Panel lateral y de
-            Perfil de cumplimiento (`.kpc-tabla`, filas-card)
+Enviar a ─► Capa apilada (vigencia personalizada, otro RFC) · Selector de fecha · Botón · piel de Panel lateral y
+            Lista de filas-card (`.kpc-tabla`; hasta la 1.3.0 la tomaba de Perfil de cumplimiento, O-41)
 Título de sección ─► Tarjeta (el ⓘ `.hz-info`)
+
+Desde la 1.4.0:
+Lista de filas-card ─► Casilla (`.kex-check`) · Select (`.kt-select` de la vigencia) · botón `.kex-acc` de expediente.css
 ```
 
 ### 3.2 Dependencias externas del prototipo
@@ -217,11 +221,11 @@ Orden de categorías: de lo más elemental a lo más compuesto. Dentro de cada u
 |---|---|---|---|
 | 1 | **Acciones** | 2 | Botón · Centro de control |
 | 2 | **Formulario** | 15 | Campo de texto · Select · Desplegable con buscador · Casilla de verificación · Interruptor · Toggle segmentado · Selector de fecha · Selector de periodo · Selector de día del mes · Barra de filtros · Zona de arrastre · Pegar listado · Selector de ítems · Stepper de panel · Enviar a (1.3.0) (cinco nuevos en la 1.2.0) |
-| 3 | **Datos** | 9 | Chip de estado · Barra de progreso · Tarjeta · Tabla · Franjas de resultados · Título y leyenda de gráfica (las dos desde la 1.1.0) · Título de sección · Matriz árbol × meses (las dos desde la 1.3.0) · Calendario de sustituciones (1.2.0) |
+| 3 | **Datos** | 10 | Chip de estado · Barra de progreso · Tarjeta · Tabla · Franjas de resultados · Título y leyenda de gráfica (las dos desde la 1.1.0) · Título de sección · Matriz árbol × meses (las dos desde la 1.3.0) · Lista de filas-card (1.4.0) · Calendario de sustituciones (1.2.0) |
 | 4 | **Navegación** | 3 | Migas de pan · Pestañas de sub-filtro · Paginación |
 | 5 | **Retroalimentación** | 5 | Tooltip · Toast · Aviso · Puntos de carga · Estado de proceso (los dos últimos desde la 1.2.0) |
 | 6 | **Superposiciones** | 4 | Diálogo de confirmación · Modal · Capa apilada · Panel lateral |
-| | **Total** | **38** | |
+| | **Total** | **39** | |
 
 **Confirmado el 2026-10-14 · la biblioteca documenta COMPONENTES, no flujos.**
 
@@ -272,6 +276,7 @@ Casos donde el código tiene **más de un nombre** para la misma cosa:
 | Título de sección | título · rótulo · heading · nivel · fp-titulo (1.3.0) |
 | Matriz árbol × meses | matriz · meses · árbol · erp · conciliación · stepper · E5 (1.3.0) |
 | Enviar a | destinatarios · compartir · correo · vigencia · otro RFC · seleccionar destinatarios (1.3.0) |
+| Lista de filas-card | kpc-tabla · kpc-fila · filas-card · lista · renglones · drawer · documentos · destinatarios · categorías (1.4.0) |
 | Tabla | table · listado · grid · datos · filas |
 | Migas de pan | breadcrumbs · ruta · navegación · miga |
 | Pestañas de sub-filtro | tabs · pestañas · crumbtabs · folder |
@@ -449,8 +454,12 @@ su vista y de su dataset. Se registran aquí para que la exclusión sea explíci
   ve de enero a noviembre. No es defecto; lo anota la variante.
 - **O-41 · `.kpc-tabla` / `.kpc-fila` viven en `perfil-cumplimiento.css`** y las consume `KTEnviarA` (1.3.0): el paso
   necesita cargar la hoja de otro componente. El prototipo lo anota como pendiente (`AUDITORIA_PATRONES.md` § 7.1).
+  → **Resuelto en el prototipo el 2026-12-09** (`1d0ffaa`): la lista subió a `css/components/lista-filas.css` sin cambiar una
+  regla, con ficha `lista-filas.md`; aquí es el componente **Lista de filas-card** desde la 1.4.0 y Enviar a carga esa hoja.
 - **O-42 · `montar` y `mount` conviven**: `KTMatrizMeses` y `KTEnviarA` exponen `mount` (como `KTTabla`); los ocho
   componentes de noviembre, `montar`. Inventario en `LINEAMIENTOS.md` § 10; la elección es de Erika.
+  → **Resuelto en el prototipo el 2026-12-09** (`27d5cd0`): los dos exponen `montar`; `KTTabla.mount` queda como la única
+  excepción documentada. Las fichas de aquí usan `montar` desde la 1.4.0.
 - **O-43 · Las capas de `KTEnviarA` se montan en `document`** (`KTVigencia.abrirPerso`, `KTPickRFC`): dentro del shadow
   root de la biblioteca se abren sin piel. Es el mismo límite de Tooltip, Toast y las superposiciones.
 
@@ -488,6 +497,7 @@ validar es el **texto**.
 | Cierre de la 1.0.0 · 25 componentes | limpio |
 | 1.1.0 · sincronización con la auditoría de patrones (2026-12-09) | limpio salvo el trabajo sin commit de otras sesiones; la biblioteca solo leyó `dev` en `73c0dc0` |
 | 1.3.0 · ronda 2 de la auditoría de patrones (2026-12-09) | la biblioteca no tocó el prototipo; leyó `dev` en `8320eb8` (los nueve commits de la ronda 2) |
+| 1.4.0 · cierre de la ronda 2 (2026-12-09) | la biblioteca no tocó el prototipo; leyó `dev` en `e1b1680` (los cuatro commits del cierre, `27d5cd0`…`e1b1680`) |
 | 1.2.0 · ocho componentes nuevos y variantes al día (2026-12-09) | sin cambios de esta ronda; el árbol tiene trabajo sin commit de otra sesión (`card.css` `.vgd-kpi__cols`, expedientes, Validación de relaciones), que no se documentó. La biblioteca leyó `dev` en `dd34950` (+ `56e6a3e`, solo documentación) |
 
 Todo lo producido vive en `component-library-kuantik/`, carpeta **hermana** del repositorio.

@@ -10,6 +10,26 @@ Formato: Keep a Changelog · Versionado: SemVer
 > Criterio: **MAJOR** cuando cambia la estructura de la biblioteca o se elimina un componente ·
 > **MINOR** al agregar componentes o secciones · **PATCH** al corregir textos, props o previews.
 
+## [1.4.0] - 2026-12-09
+
+Cierre de la ronda 2 de la auditoría de patrones (`AUDITORIA_PATRONES.md` § 7.2, commits `27d5cd0`…`e1b1680` en `dev`):
+los pendientes de § 7.1 que el prototipo resolvió. Un componente nuevo. La biblioteca pasa de 38 a **39 componentes** y de
+190 a **193 variantes**.
+
+### Agregado
+
+- **Lista de filas-card** (`lista-de-filas-card`, Datos): `.kpc-tabla` · `.kpc-fila` · `.is-on` · `.is-pendiente`, la lista de
+  un drawer donde cada renglón se elige o se configura, de `css/components/lista-filas.css` (`1d0ffaa`: subió de
+  `perfil-cumplimiento.css` sin cambiar una regla). Tres variantes (documentos del paso ①, destinatarios con vigencia,
+  categorías con conteo), anatomía de 7 partes y 11 props. Cierra O-41.
+
+### Cambiado
+
+- **Matriz árbol × meses** y **Enviar a**: la API es `montar` (`27d5cd0`; `mount` hasta el cierre de la ronda 2).
+  `KTTabla.mount` queda como la única excepción documentada (`LINEAMIENTOS.md` § 10). Cierra O-42.
+- **Enviar a** carga `lista-filas.css` en lugar de `perfil-cumplimiento.css`: ya no toma la piel de otro componente.
+- `manifiesto.js` 1.4.0 · `index.html` · `INVENTARIO.md` § 3 (filas 37 a 39), 3.1, 4.1, 4.3, 5 (O-41 y O-42) y 7 · `STATUS.md`.
+
 ## [1.3.0] - 2026-12-09
 
 Ronda 2 de la auditoría de patrones del prototipo (`js/components/fichas/AUDITORIA_PATRONES.md` § 7, commits

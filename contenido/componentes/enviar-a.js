@@ -1,6 +1,7 @@
 /* ============================================================================
    ENVIAR A — `KTEnviarA` · `.kea-alta` · `.kea-vacio` (+ `.kpc-tabla`, `.kdoc-acc__*`)
    Fuentes: js/components/enviar-a.js · css/components/enviar-a.css
+   API `montar` desde el 2026-12-09 (`27d5cd0`; `mount` hasta el cierre de la ronda 2).
    Ficha: js/components/fichas/enviar-a.md
    Nació en la ronda 2 de la auditoría de patrones (2026-12-09, `03f733e`): el
    paso «Seleccionar destinatarios» que los drawers de compartir de Perfil de
@@ -55,7 +56,7 @@
       iconosVivos(surface, ctx);
       var host = surface.querySelector("[data-kea-host]");
       var salida = surface.querySelector("[data-kea-salida]");
-      var api = KTEnviarA.mount(host, Object.assign({
+      var api = KTEnviarA.montar(host, Object.assign({
         onCancelar: function () { if (salida) { salida.hidden = false; salida.textContent = "Cancelar: en el producto cierra el drawer."; } },
         onEnviar: function (sel) {
           if (!salida) return;
@@ -66,7 +67,7 @@
             ". En el producto el drawer se cierra y se emite el acuse (KTModal.dialog).";
         }
       }, opts || {}));
-      api.pinta();   // como el drawer al entrar al paso ②: mount no pinta solo
+      api.pinta();   // como el drawer al entrar al paso ②: montar no pinta solo
       if (despues) despues(api, host);
       KUIPreview.iconos(ctx && ctx.shadow ? ctx.shadow : surface);
     };
@@ -114,9 +115,10 @@
 
     /* Mismo orden que plataforma.html. `docs.css` trae el alta `.kdoc-acc__*` y
        el error; `drawer.css`, la banda `.kds-info` y los botones `.kds-btns`;
-       `expediente.css`, el botón `.kex-acc`; `perfil-cumplimiento.css`, la tabla
-       de filas-card `.kpc-tabla` / `.kpc-fila` que el paso comparte con el paso ①
-       de esos drawers. Los JS son los de las capas que el paso abre. */
+       `expediente.css`, el botón `.kex-acc`; `lista-filas.css`, la Lista de
+       filas-card `.kpc-tabla` / `.kpc-fila` que el paso comparte con el paso ①
+       de esos drawers (hoja propia desde `1d0ffaa`; antes vivía en
+       perfil-cumplimiento.css). Los JS son los de las capas que el paso abre. */
     assets: {
       css: [
         "css/base.css",
@@ -125,7 +127,7 @@
         "css/components/drawer.css",
         "css/components/docs.css",
         "css/components/expediente.css",
-        "css/components/perfil-cumplimiento.css",
+        "css/components/lista-filas.css",
         "css/components/enviar-a.css"
       ],
       js: [
@@ -159,7 +161,7 @@
           { titulo: "HTML", txt: '<div id="kpc-dest"></div>' },
           { titulo: "JS", txt:
 '// Dentro del drawer «Compartir perfil» (paso ②). Solo se declara lo que cambia entre drawers.\n' +
-'var ea = KTEnviarA.mount(d.body.querySelector("#kpc-dest"), {\n' +
+'var ea = KTEnviarA.montar(d.body.querySelector("#kpc-dest"), {\n' +
 '  aviso: function () {           // se evalúa en cada pintado\n' +
 '    return { icon: "id-card", html: "Compartes <b>" + n + " categorías</b> y <b>" + m + " documentos</b>…" };\n' +
 '  },\n' +
@@ -203,7 +205,7 @@
           mensaje: false
         }, agregaConVigencia(DOS.slice(0, 1))),
         codigo: [{ titulo: "JS", txt:
-'KTEnviarA.mount(host, {\n' +
+'KTEnviarA.montar(host, {\n' +
 '  aviso: { icon: "activity", titulo: "Perfil de operación", html: "Compartes <b>4 indicadores</b> del mes en curso." },\n' +
 '  vacio: "Todavía no has elegido con quién compartir tu operación.",\n' +
 '  boton: { icon: "share-2", label: "Compartir operación" },\n' +
@@ -225,7 +227,7 @@
         { sel: "[data-kea-rfc]", tipo: "punto", lado: "der", etiqueta: "[data-kea-rfc]",
           desc: "«Compartir con otro RFC»: abre la capa KTPickRFC y agrega lo elegido" },
         { sel: ".kpc-tabla", tipo: "zona", lado: "izq", etiqueta: ".kpc-tabla",
-          desc: "Destinatarios en filas-card (.kpc-fila): ícono por tipo, nombre y referencia" },
+          desc: "Destinatarios en la Lista de filas-card (.kpc-fila): ícono por tipo, nombre y referencia" },
         { sel: "[data-kea-vig]", tipo: "punto", lado: "der", ancla: "centro", etiqueta: "[data-kea-vig]",
           desc: "Vigencia por renglón (KTVigencia.OPS): atajos y «Personalizada», que abre la capa de rango" },
         { sel: "[data-kea-quita]", tipo: "punto", lado: "der", ancla: "centro", etiqueta: "[data-kea-quita]",
@@ -238,7 +240,7 @@
     },
 
     props: [
-      { nombre: "KTEnviarA.mount(host, opts)", tipo: "opción JS", def: "—",
+      { nombre: "KTEnviarA.montar(host, opts)", tipo: "opción JS", def: "—",
         desc: "Monta el paso en <code>host</code> y devuelve <code>{ pinta(), seleccion(), error(txt), agrega(filas) }</code>. El estado de los destinatarios es del componente." },
       { nombre: "aviso", tipo: "opción JS", def: "—",
         desc: "<code>{ icon, titulo?, html }</code> o una función que lo devuelve (se evalúa en cada pintado). Sin aviso no se pinta la banda." },
@@ -257,7 +259,7 @@
       { nombre: "data-kea-*", tipo: "data", def: "—",
         desc: "Hooks namespaceados (R-14): <code>mail</code>, <code>sug</code>, <code>add</code>, <code>rfc</code>, <code>vig</code>, <code>quita</code>, <code>err</code>, <code>msg</code>, <code>cancel</code>, <code>enviar</code>. Todo por delegación sobre el host." },
       { nombre: "kea-alta · kea-vacio", tipo: "clase", def: "—",
-        desc: "Lo único propio del paso en CSS: el ancho del campo del alta (300px, máx. 40%) y el vacío centrado; el resto es piel compartida (<code>.kdoc-acc__*</code>, <code>.kpc-tabla</code>, <code>.kds-*</code>)." }
+        desc: "Lo único propio del paso en CSS: el ancho del campo del alta (300px, máx. 40%) y el vacío centrado; el resto es piel compartida (<code>.kdoc-acc__*</code>, la Lista de filas-card <code>.kpc-tabla</code>, <code>.kds-*</code>)." }
     ]
   });
 })();

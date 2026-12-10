@@ -12,7 +12,7 @@
 
 window.KUI_MANIFIESTO = {
 
-  VERSION: "1.3.0",
+  VERSION: "1.4.0",
   FECHA: "2026-12-09",          /* AAAA-MM-DD, igual que en CHANGELOG.md */
 
   /* De lo más elemental a lo más compuesto. */
@@ -57,6 +57,7 @@ window.KUI_MANIFIESTO = {
     "titulo-y-leyenda-de-grafica",
     "titulo-de-seccion",
     "matriz-arbol-por-meses",
+    "lista-de-filas-card",
     "calendario-de-sustituciones",
     /* Navegación */
     "migas-de-pan",
