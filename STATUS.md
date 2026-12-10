@@ -2,7 +2,7 @@
 
 > Seguimiento corto. Qué se construye está en `PLAN.md`; el inventario, en `INVENTARIO.md`.
 
-**Actualizado:** 2026-12-09 · **Versión:** v1.4.0 · **39 de 39 componentes**
+**Actualizado:** 2026-12-10 · **Versión:** v1.4.0 en `dev` y en `main` · **39 de 39 componentes**
 
 ## Avance
 
@@ -99,6 +99,21 @@ los contadores por categoría (2 · 15 · 10 · 3 · 5 · 4).
 
 **Límite conocido:** las variantes de la lista son markup estático con un `init` mínimo (la casilla enciende `.is-on`, «Quitar» retira
 la fila); el comportamiento real es del consumidor (`KTPerfilCumplimiento`, `KTEnviarA`).
+
+## Ramas
+
+`main` recibió la 1.4.0 el 2026-12-10, a pedido de Erika: avance directo desde `dev`, sin commit de merge, porque `main`
+ya estaba contenido en `dev`. Hasta ese día tenía la 1.2.0.
+
+## Siguiente · propuesta 2.0 (2026-12-10, en espera de las decisiones de Erika)
+
+La página de cada componente se escribiría en el prototipo, en el mismo cambio que el componente y su ficha, y este
+repositorio se publicaría solo desde ahí con una acción de GitHub: dejaría de editarse a mano y traería un paquete
+instalable con los tokens y el CSS de los componentes para el equipo de desarrollo, que trabaja en Vue. La clasificación
+pasaría a cinco niveles: Fundamentos, Componentes (las seis categorías de hoy), Patrones, Estructuras de pantalla y
+Funcionalidades. Falta que Erika decida cuatro cosas: el OK a los niveles y sus nombres, el token de GitHub para la acción,
+dónde vive este repositorio (hoy es público y está en su cuenta) y si desarrollo usa Tailwind. La propuesta cambia la
+decisión técnica «Repositorio solo lectura; todo lo nuevo en `component-library-kuantik/`», así que no se aplica sin su OK.
 
 ## Gate abierto
 
